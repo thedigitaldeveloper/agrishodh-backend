@@ -19,7 +19,7 @@ type Populate = Record<string, unknown>;
 
 /** Only the media fields next/image actually consumes. */
 const IMAGE = {
-  fields: ['url', 'alternativeText', 'width', 'height', 'formats', 'updatedAt'],
+  fields: ['url', 'alternativeText', 'width', 'height', 'formats', 'updatedAt', 'hash'],
 } as const;
 
 const FILE = { fields: ['url', 'name', 'ext', 'size'] } as const;
