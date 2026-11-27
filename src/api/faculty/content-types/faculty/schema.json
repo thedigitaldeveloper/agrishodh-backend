@@ -5,7 +5,7 @@
     "singularName": "faculty",
     "pluralName": "faculties",
     "displayName": "Faculty",
-    "description": "A named member of a university's teaching staff. Not a mentor-profile: these people teach at the university and are not bookable through Agrico."
+    "description": "A named member of a university's teaching staff. Not a mentor-profile: these people teach at the university and are not bookable through Agrishodh."
   },
   "options": {
     "draftAndPublish": true

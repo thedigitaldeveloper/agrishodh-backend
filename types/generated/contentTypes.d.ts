@@ -455,7 +455,16 @@ export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
   };
   attributes: {
     content: Schema.Attribute.DynamicZone<
-      ['common.videocard', 'contact.rp-contact', 'home.about-card']
+      [
+        'common.videocard',
+        'contact.rp-contact',
+        'home.about-card',
+        'common.rich-text',
+        'common.custom-section',
+        'common.html-section',
+        'common.highlight-list',
+        'college.faq-section',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -467,6 +476,7 @@ export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
+    page_content: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     updatedAt: Schema.Attribute.DateTime;
@@ -645,7 +655,16 @@ export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
   };
   attributes: {
     content: Schema.Attribute.DynamicZone<
-      ['common.gmapcard', 'contact.rp-contact', 'contact.social-section']
+      [
+        'common.gmapcard',
+        'contact.rp-contact',
+        'contact.social-section',
+        'common.rich-text',
+        'common.custom-section',
+        'common.html-section',
+        'common.highlight-list',
+        'college.faq-section',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -657,6 +676,7 @@ export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
+    page_content: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     updatedAt: Schema.Attribute.DateTime;
@@ -937,14 +957,19 @@ export interface ApiExaminationExamination extends Struct.CollectionTypeSchema {
   };
   attributes: {
     admit_card_date: Schema.Attribute.DateTime;
+    conducting_body: Schema.Attribute.String;
+    counselling_steps: Schema.Attribute.JSON;
     courses: Schema.Attribute.Relation<'oneToMany', 'api::course.course'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
     eligibility: Schema.Attribute.Text;
+    exam_level: Schema.Attribute.String;
     exam_mode: Schema.Attribute.Enumeration<['Online', 'Offline']>;
+    exam_pattern: Schema.Attribute.JSON;
     examination_date: Schema.Attribute.DateTime;
+    faqs: Schema.Attribute.JSON;
     form_closing_date: Schema.Attribute.DateTime;
     form_start_date: Schema.Attribute.DateTime;
     full_name: Schema.Attribute.String;
@@ -958,12 +983,14 @@ export interface ApiExaminationExamination extends Struct.CollectionTypeSchema {
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     name: Schema.Attribute.String;
     notification: Schema.Attribute.Component<'common.notification', false>;
+    official_website: Schema.Attribute.String;
     position: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
     registration_fee: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'name'>;
     streams: Schema.Attribute.Relation<'oneToMany', 'api::stream.stream'>;
+    syllabus_highlights: Schema.Attribute.JSON;
     tags: Schema.Attribute.Relation<'oneToMany', 'api::tag.tag'>;
     universities: Schema.Attribute.Relation<
       'oneToMany',
@@ -982,7 +1009,7 @@ export interface ApiExaminationExamination extends Struct.CollectionTypeSchema {
 export interface ApiFacultyFaculty extends Struct.CollectionTypeSchema {
   collectionName: 'faculties';
   info: {
-    description: "A named member of a university's teaching staff. Not a mentor-profile: these people teach at the university and are not bookable through Agrico.";
+    description: "A named member of a university's teaching staff. Not a mentor-profile: these people teach at the university and are not bookable through Agrishodh.";
     displayName: 'Faculty';
     pluralName: 'faculties';
     singularName: 'faculty';
@@ -1034,14 +1061,18 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    admission_resources: Schema.Attribute.JSON;
+    admissions_section: Schema.Attribute.JSON;
     articles_header: Schema.Attribute.Component<'home.section-header', false>;
     bottom_banner: Schema.Attribute.Component<'home.cta-banner', false>;
+    campus_check_card: Schema.Attribute.JSON;
     compare_header: Schema.Attribute.Component<'home.section-header', false>;
     comparison_matrix: Schema.Attribute.Component<'home.comparison-row', true>;
     comparison_offerings: Schema.Attribute.Component<
       'home.offering-selection',
       true
     >;
+    comparison_section: Schema.Attribute.JSON;
     comparison_universities: Schema.Attribute.Component<
       'home.university-selection',
       true
@@ -1066,6 +1097,7 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    detail_defaults: Schema.Attribute.JSON;
     exams_header: Schema.Attribute.Component<'home.section-header', false>;
     faqs: Schema.Attribute.Component<'home.faq-item', true>;
     faqs_header: Schema.Attribute.Component<'home.section-header', false>;
@@ -1076,6 +1108,10 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
       'home.offering-selection',
       true
     >;
+    featured_programs: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::program.program'
+    >;
     featured_testimonials: Schema.Attribute.Component<
       'home.testimonial-selection',
       true
@@ -1084,18 +1120,28 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
       'home.university-selection',
       true
     >;
+    guidance_section: Schema.Attribute.JSON;
+    guides_section: Schema.Attribute.JSON;
+    hero_cta_label: Schema.Attribute.String;
+    hero_description: Schema.Attribute.Text;
+    hero_eyebrow: Schema.Attribute.String;
+    hero_heading: Schema.Attribute.String;
+    hero_search_placeholder: Schema.Attribute.String;
     hero_slides: Schema.Attribute.Component<'home.hero-slide', true>;
     how_it_works: Schema.Attribute.Component<
       'home.how-it-works-section',
       false
     >;
     how_it_works_steps: Schema.Attribute.Component<'home.step-card', true>;
+    learning_section: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::home.home'> &
       Schema.Attribute.Private;
     mentors_header: Schema.Attribute.Component<'home.section-header', false>;
     name: Schema.Attribute.String;
     news_header: Schema.Attribute.Component<'home.section-header', false>;
+    pathway_section: Schema.Attribute.JSON;
+    popular_searches: Schema.Attribute.JSON;
     programs_header: Schema.Attribute.Component<'home.section-header', false>;
     publishedAt: Schema.Attribute.DateTime;
     qna_header: Schema.Attribute.Component<'home.section-header', false>;
@@ -1170,10 +1216,12 @@ export interface ApiLegalLegal extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    body_html: Schema.Attribute.Component<'common.html-section', false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Blocks;
+    effective_date: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::legal.legal'> &
       Schema.Attribute.Private;
@@ -1234,6 +1282,7 @@ export interface ApiMasterMaster extends Struct.CollectionTypeSchema {
     dateTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
     description: Schema.Attribute.Text;
     download: Schema.Attribute.Media<'files'>;
+    editorial_content: Schema.Attribute.JSON;
     exams: Schema.Attribute.Relation<'oneToMany', 'api::exam.exam'>;
     image: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1379,6 +1428,7 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
     apply_button_text: Schema.Attribute.String;
     average_package: Schema.Attribute.String;
     brochure: Schema.Attribute.Media<'images' | 'files'>;
+    career_outcomes: Schema.Attribute.String;
     course: Schema.Attribute.Relation<'manyToOne', 'api::course.course'>;
     course_code: Schema.Attribute.String;
     course_mode: Schema.Attribute.Relation<
@@ -1404,6 +1454,7 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
     >;
     exams: Schema.Attribute.Relation<'manyToMany', 'api::exam.exam'>;
     fee: Schema.Attribute.Decimal;
+    focus: Schema.Attribute.String;
     full_name: Schema.Attribute.String;
     highlights: Schema.Attribute.Component<'home.highlights', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1413,8 +1464,12 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
+    nav_name: Schema.Attribute.String;
+    official_source_url: Schema.Attribute.String;
     position: Schema.Attribute.Integer;
+    practical_training: Schema.Attribute.String;
     program_icon: Schema.Attribute.Media<'files' | 'images'>;
+    programme_content: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
     rating: Schema.Attribute.Decimal &
       Schema.Attribute.SetMinMax<
@@ -1426,14 +1481,17 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
       >;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     short_description: Schema.Attribute.Blocks;
+    short_name: Schema.Attribute.String;
     show_apply_button: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'name'>;
     stream: Schema.Attribute.Relation<'manyToOne', 'api::stream.stream'>;
+    subjects_summary: Schema.Attribute.String;
     syllabus: Schema.Attribute.Media<'files'>;
     tag: Schema.Attribute.Relation<'manyToOne', 'api::tag.tag'>;
     thumbnail: Schema.Attribute.Media<'images'>;
+    topics: Schema.Attribute.JSON;
     universities: Schema.Attribute.Relation<
       'manyToMany',
       'api::university.university'
@@ -1590,13 +1648,18 @@ export interface ApiSchemeScheme extends Struct.CollectionTypeSchema {
   };
   attributes: {
     address: Schema.Attribute.Text;
+    application_steps: Schema.Attribute.JSON;
     apply_button_text: Schema.Attribute.String;
+    benefit_amount: Schema.Attribute.String;
     city: Schema.Attribute.String;
     country: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    documents_required: Schema.Attribute.JSON;
+    eligibility_notes: Schema.Attribute.JSON;
     establish: Schema.Attribute.Date;
+    faqs: Schema.Attribute.JSON;
     full_name: Schema.Attribute.Text;
     heading: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
@@ -1608,13 +1671,16 @@ export interface ApiSchemeScheme extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     name: Schema.Attribute.String;
+    official_portal: Schema.Attribute.String;
     pincode: Schema.Attribute.String;
+    provider: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     rating: Schema.Attribute.Integer;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     show_apply_button: Schema.Attribute.Boolean;
     slug: Schema.Attribute.UID;
     state: Schema.Attribute.String;
+    summary: Schema.Attribute.Text;
     university_contents: Schema.Attribute.Relation<
       'oneToMany',
       'api::university-content.university-content'
@@ -1708,6 +1774,9 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    brand_mark: Schema.Attribute.Media<'images'>;
+    brand_name: Schema.Attribute.String;
+    brand_tagline: Schema.Attribute.String;
     contact_email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1717,20 +1786,35 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 20;
       }>;
+    copyright_text: Schema.Attribute.String;
+    counselling_desk_name: Schema.Attribute.String;
+    counselling_modal_subtitle: Schema.Attribute.Text;
+    counselling_modal_title: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    default_seo: Schema.Attribute.Component<'shared.seo', false>;
+    footer_columns: Schema.Attribute.JSON;
+    footer_legal_links: Schema.Attribute.JSON;
+    footer_resource_link: Schema.Attribute.JSON;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 300;
       }>;
+    header_cta_label: Schema.Attribute.String;
+    header_nav: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::site-setting.site-setting'
     > &
       Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images'>;
+    logo_inverse: Schema.Attribute.Media<'images'>;
+    office_address: Schema.Attribute.Text;
+    office_hours: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    search_placeholder: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -2029,6 +2113,14 @@ export interface ApiUniversityContentUniversityContent
         'eligibility',
         'career',
         'lms',
+        'overview',
+        'curriculum',
+        'universities',
+        'faqs',
+        'scholarships',
+        'campus',
+        'research',
+        'hostel',
       ]
     >;
     seo: Schema.Attribute.Component<'shared.seo', false>;
@@ -2056,6 +2148,7 @@ export interface ApiUniversityUniversity extends Struct.CollectionTypeSchema {
   };
   attributes: {
     address: Schema.Attribute.Text;
+    admissions_url: Schema.Attribute.String;
     affiliations: Schema.Attribute.Relation<
       'manyToMany',
       'api::affiliation.affiliation'
@@ -2112,6 +2205,7 @@ export interface ApiUniversityUniversity extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     logo: Schema.Attribute.Media<'images'>;
     name: Schema.Attribute.String;
+    official_website: Schema.Attribute.String;
     ownership_type: Schema.Attribute.Relation<
       'manyToOne',
       'api::ownership-type.ownership-type'
@@ -2135,6 +2229,8 @@ export interface ApiUniversityUniversity extends Struct.CollectionTypeSchema {
       'api::recruiter.recruiter'
     >;
     seo: Schema.Attribute.Component<'shared.seo', false>;
+    short_description: Schema.Attribute.Text;
+    short_mark: Schema.Attribute.String;
     show_apply_button: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;

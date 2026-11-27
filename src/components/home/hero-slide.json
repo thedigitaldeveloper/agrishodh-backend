@@ -9,11 +9,17 @@
     "eyebrow": {
       "type": "string"
     },
+    "tag": {
+      "type": "string"
+    },
     "heading": {
       "type": "string"
     },
     "description": {
       "type": "text"
+    },
+    "image_alt": {
+      "type": "string"
     },
     "media_type": {
       "type": "enumeration",

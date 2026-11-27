@@ -86,6 +86,30 @@
       "relation": "oneToMany",
       "target": "api::university-content.university-content",
       "mappedBy": "scheme"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "benefit_amount": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "official_portal": {
+      "type": "string"
+    },
+    "eligibility_notes": {
+      "type": "json"
+    },
+    "application_steps": {
+      "type": "json"
+    },
+    "documents_required": {
+      "type": "json"
+    },
+    "faqs": {
+      "type": "json"
     }
   }
 }

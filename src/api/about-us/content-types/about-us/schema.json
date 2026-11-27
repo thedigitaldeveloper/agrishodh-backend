@@ -24,8 +24,16 @@
       "components": [
         "common.videocard",
         "contact.rp-contact",
-        "home.about-card"
+        "home.about-card",
+        "common.rich-text",
+        "common.custom-section",
+        "common.html-section",
+        "common.highlight-list",
+        "college.faq-section"
       ]
+    },
+    "page_content": {
+      "type": "json"
     }
   }
 }

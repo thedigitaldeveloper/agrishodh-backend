@@ -31,6 +31,77 @@
     "footer_tagline": {
       "type": "text",
       "maxLength": 300
+    },
+    "brand_name": {
+      "type": "string"
+    },
+    "brand_tagline": {
+      "type": "string"
+    },
+    "copyright_text": {
+      "type": "string"
+    },
+    "search_placeholder": {
+      "type": "string"
+    },
+    "header_cta_label": {
+      "type": "string"
+    },
+    "counselling_desk_name": {
+      "type": "string"
+    },
+    "counselling_modal_title": {
+      "type": "string"
+    },
+    "counselling_modal_subtitle": {
+      "type": "text"
+    },
+    "office_address": {
+      "type": "text"
+    },
+    "office_hours": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "logo_inverse": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "brand_mark": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "header_nav": {
+      "type": "json"
+    },
+    "footer_columns": {
+      "type": "json"
+    },
+    "footer_legal_links": {
+      "type": "json"
+    },
+    "footer_resource_link": {
+      "type": "json"
+    },
+    "default_seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
     }
   }
 }

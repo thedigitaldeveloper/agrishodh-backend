@@ -155,6 +155,33 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "nav_name": {
+      "type": "string"
+    },
+    "focus": {
+      "type": "string"
+    },
+    "subjects_summary": {
+      "type": "string"
+    },
+    "practical_training": {
+      "type": "string"
+    },
+    "career_outcomes": {
+      "type": "string"
+    },
+    "official_source_url": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "json"
+    },
+    "programme_content": {
+      "type": "json"
     }
   }
 }

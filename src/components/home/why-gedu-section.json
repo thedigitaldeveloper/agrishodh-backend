@@ -1,7 +1,7 @@
 {
   "collectionName": "components_home_why_gedu_sections",
   "info": {
-    "displayName": "Why Agrico Section",
+    "displayName": "Why Agrishodh Section",
     "icon": "shield",
     "description": ""
   },
@@ -9,11 +9,11 @@
   "attributes": {
     "eyebrow": {
       "type": "string",
-      "default": "The Agrico Advantage"
+      "default": "The Agrishodh Advantage"
     },
     "heading": {
       "type": "string",
-      "default": "Explore your options with Agrico"
+      "default": "Explore your options with Agrishodh"
     },
     "description": {
       "type": "text"
@@ -28,7 +28,7 @@
     },
     "comparison_heading": {
       "type": "string",
-      "default": "How Agrico helps you choose"
+      "default": "How Agrishodh helps you choose"
     },
     "comparison_badge": {
       "type": "string",

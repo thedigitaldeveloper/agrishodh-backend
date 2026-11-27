@@ -25,8 +25,16 @@
       "components": [
         "common.gmapcard",
         "contact.rp-contact",
-        "contact.social-section"
+        "contact.social-section",
+        "common.rich-text",
+        "common.custom-section",
+        "common.html-section",
+        "common.highlight-list",
+        "college.faq-section"
       ]
+    },
+    "page_content": {
+      "type": "json"
     }
   }
 }

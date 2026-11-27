@@ -27,6 +27,11 @@
         "working-professional",
         "managers-leaders",
         "doctorate",
+        "diploma",
+        "agriculture",
+        "engineering",
+        "horticulture",
+        "agribusiness",
         "all"
       ],
       "default": "all"

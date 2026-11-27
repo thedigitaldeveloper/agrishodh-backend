@@ -105,6 +105,27 @@
       "type": "media",
       "multiple": false,
       "required": false
+    },
+    "conducting_body": {
+      "type": "string"
+    },
+    "official_website": {
+      "type": "string"
+    },
+    "exam_level": {
+      "type": "string"
+    },
+    "exam_pattern": {
+      "type": "json"
+    },
+    "syllabus_highlights": {
+      "type": "json"
+    },
+    "counselling_steps": {
+      "type": "json"
+    },
+    "faqs": {
+      "type": "json"
     }
   }
 }

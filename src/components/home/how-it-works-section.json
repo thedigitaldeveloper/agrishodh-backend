@@ -13,7 +13,7 @@
     },
     "heading": {
       "type": "string",
-      "default": "How Agrico Works"
+      "default": "How Agrishodh Works"
     },
     "description": {
       "type": "text"

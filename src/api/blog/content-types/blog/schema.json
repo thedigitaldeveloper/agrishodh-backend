@@ -86,7 +86,7 @@
     "dateTime": {
       "type": "datetime",
       "required": false,
-      "description": "Actual Agrico publication time. Leave blank on drafts; do not use an official notice date."
+      "description": "Actual Agrishodh publication time. Leave blank on drafts; do not use an official notice date."
     },
     "editorial_content": {
       "type": "json",

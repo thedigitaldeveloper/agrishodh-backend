@@ -30,7 +30,7 @@ export async function configurePasswordRecovery(strapi: Core.Strapi) {
     if (reset?.options) {
       const options = {
         ...reset.options,
-        from: { email: from, name: process.env.EMAIL_FROM_NAME?.trim() || 'Agrico' },
+        from: { email: from, name: process.env.EMAIL_FROM_NAME?.trim() || 'Agrishodh' },
         response_email: replyTo || from,
       };
       if (JSON.stringify(reset.options) !== JSON.stringify(options)) {

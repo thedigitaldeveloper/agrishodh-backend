@@ -13,7 +13,7 @@
     },
     "heading": {
       "type": "string",
-      "default": "Explore Online Programs by Goal & Stream"
+      "default": "Explore Agriculture Programs by Goal & Stream"
     },
     "description": {
       "type": "text"

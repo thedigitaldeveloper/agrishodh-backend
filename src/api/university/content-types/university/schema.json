@@ -231,6 +231,18 @@
       "relation": "manyToMany",
       "target": "api::blog.blog",
       "mappedBy": "universities"
+    },
+    "short_mark": {
+      "type": "string"
+    },
+    "official_website": {
+      "type": "string"
+    },
+    "admissions_url": {
+      "type": "string"
+    },
+    "short_description": {
+      "type": "text"
     }
   }
 }

@@ -455,7 +455,7 @@ export interface HomeCourseFinderConfig extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'Dynamic Program Discovery'>;
     feature_badges: Schema.Attribute.JSON;
     heading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Explore Online Programs by Goal & Stream'>;
+      Schema.Attribute.DefaultTo<'Explore Agriculture Programs by Goal & Stream'>;
     tabs: Schema.Attribute.Component<'home.intent-tab', true>;
   };
 }
@@ -502,6 +502,7 @@ export interface HomeHeroSlide extends Struct.ComponentSchema {
     embedded_video_link: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
     heading: Schema.Attribute.String;
+    image_alt: Schema.Attribute.String;
     link: Schema.Attribute.String;
     link_target: Schema.Attribute.Enumeration<['self', '_blank']> &
       Schema.Attribute.DefaultTo<'self'>;
@@ -518,6 +519,7 @@ export interface HomeHeroSlide extends Struct.ComponentSchema {
       'manyToOne',
       'api::university.university'
     >;
+    tag: Schema.Attribute.String;
     video_file: Schema.Attribute.Media<'videos'>;
   };
 }
@@ -551,7 +553,7 @@ export interface HomeHowItWorksSection extends Struct.ComponentSchema {
     eyebrow: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Streamlined Admission Journey'>;
     heading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'How Agrico Works'>;
+      Schema.Attribute.DefaultTo<'How Agrishodh Works'>;
     steps: Schema.Attribute.Component<'home.step-card', true>;
   };
 }
@@ -572,6 +574,11 @@ export interface HomeIntentTab extends Struct.ComponentSchema {
         'working-professional',
         'managers-leaders',
         'doctorate',
+        'diploma',
+        'agriculture',
+        'engineering',
+        'horticulture',
+        'agribusiness',
         'all',
       ]
     > &
@@ -788,7 +795,7 @@ export interface HomeWhyGeduSection extends Struct.ComponentSchema {
   collectionName: 'components_home_why_gedu_sections';
   info: {
     description: '';
-    displayName: 'Why Agrico Section';
+    displayName: 'Why Agrishodh Section';
     icon: 'shield';
   };
   attributes: {
@@ -796,13 +803,13 @@ export interface HomeWhyGeduSection extends Struct.ComponentSchema {
     comparison_badge: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Admission guidance'>;
     comparison_heading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'How Agrico helps you choose'>;
+      Schema.Attribute.DefaultTo<'How Agrishodh helps you choose'>;
     comparison_matrix: Schema.Attribute.Component<'home.comparison-row', true>;
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'The Agrico Advantage'>;
+      Schema.Attribute.DefaultTo<'The Agrishodh Advantage'>;
     heading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Explore your options with Agrico'>;
+      Schema.Attribute.DefaultTo<'Explore your options with Agrishodh'>;
     micro_badges: Schema.Attribute.JSON;
     primary_cta_label: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Compare universities'>;

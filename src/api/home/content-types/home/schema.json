@@ -201,6 +201,56 @@
     "section_display": {
       "type": "json",
       "description": "Feed selection mode by section: news, blogs, mentors, testimonials. Set a key to \"curated\" to use its ordered selected items (an empty selection shows none), or \"latest\" for the feed. Unset keys use latest. section_visibility still controls whether a section is shown."
+    },
+    "hero_eyebrow": {
+      "type": "string"
+    },
+    "hero_heading": {
+      "type": "string"
+    },
+    "hero_description": {
+      "type": "text"
+    },
+    "hero_search_placeholder": {
+      "type": "string"
+    },
+    "hero_cta_label": {
+      "type": "string"
+    },
+    "popular_searches": {
+      "type": "json"
+    },
+    "featured_programs": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::program.program"
+    },
+    "admission_resources": {
+      "type": "json"
+    },
+    "learning_section": {
+      "type": "json"
+    },
+    "comparison_section": {
+      "type": "json"
+    },
+    "admissions_section": {
+      "type": "json"
+    },
+    "pathway_section": {
+      "type": "json"
+    },
+    "guides_section": {
+      "type": "json"
+    },
+    "guidance_section": {
+      "type": "json"
+    },
+    "campus_check_card": {
+      "type": "json"
+    },
+    "detail_defaults": {
+      "type": "json"
     }
   }
 }

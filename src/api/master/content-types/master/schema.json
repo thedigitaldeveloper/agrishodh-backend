@@ -85,6 +85,9 @@
     "dateTime": {
       "type": "datetime",
       "required": true
+    },
+    "editorial_content": {
+      "type": "json"
     }
   }
 }

@@ -42,7 +42,7 @@ export const HtmlCssPreviewInput = forwardRef<HTMLTextAreaElement, InputProps>(f
       <strong style={{ fontSize: 14 }}>Live preview</strong>
       <div aria-label="Preview width" style={{ display: 'flex', gap: 6 }}>
         {(['desktop', 'mobile'] as const).map((item) => <button key={item} type="button" onClick={() => setDevice(item)}
-          aria-pressed={device === item} style={{ padding: '7px 13px', borderRadius: 5, border: '1px solid #d8cec6', background: device === item ? '#a22334' : '#fff', color: device === item ? '#fff' : '#615552', cursor: 'pointer' }}>
+          aria-pressed={device === item} style={{ padding: '7px 13px', borderRadius: 5, border: '1px solid #d8cec6', background: device === item ? '#124B3B' : '#fff', color: device === item ? '#fff' : '#615552', cursor: 'pointer' }}>
           {item === 'desktop' ? 'Desktop' : 'Mobile'}
         </button>)}
       </div>

@@ -2,7 +2,7 @@
   "name": "agrico-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Agrico backend",
+  "description": "Agrishodh backend",
   "scripts": {
     "build": "strapi build",
     "console": "strapi console",

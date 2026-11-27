@@ -119,6 +119,9 @@ const UNIVERSITY_DETAIL = {
 const UNIVERSITY_HOMEPAGE = {
   ...UNIVERSITY_CARD,
   image: IMAGE,
+  highlights: { populate: '*' },
+  programs: { fields: ['name', 'slug', 'short_name'] },
+  courses: { fields: ['name', 'slug'] },
   program_fees: {
     fields: ['fee', 'note'],
     populate: { program: { fields: ['slug'] } },
@@ -130,7 +133,7 @@ const UNIVERSITY_HOMEPAGE = {
 const COURSE = { fields: ['name', 'slug'], populate: { level: TAXONOMY } } as const;
 
 const PROGRAM_CARD = {
-  universities: { fields: ['name', 'slug'] },
+  universities: { fields: ['name', 'slug', 'short_mark'] },
   program_icon: IMAGE,
   thumbnail: IMAGE,
   course: COURSE,
@@ -138,7 +141,10 @@ const PROGRAM_CARD = {
   course_mode: TAXONOMY,
   course_type: TAXONOMY,
   duration_type: TAXONOMY,
+  eligibilities: TAXONOMY,
+  exams: TAXONOMY,
   tag: TAXONOMY,
+  highlights: { populate: '*' },
 } satisfies Populate;
 
 const PROGRAM_DETAIL = {
@@ -146,9 +152,6 @@ const PROGRAM_DETAIL = {
   brochure: FILE,
   syllabus: FILE,
   seo: SEO,
-  highlights: { populate: '*' },
-  eligibilities: TAXONOMY,
-  exams: TAXONOMY,
   universities: {
     populate: {
       ...UNIVERSITY_CARD,
@@ -163,8 +166,8 @@ const PROGRAM_DETAIL = {
 
 const PROGRAM_HOMEPAGE = {
   ...PROGRAM_CARD,
+  brochure: FILE,
   syllabus: FILE,
-  eligibilities: TAXONOMY,
 } satisfies Populate;
 
 // --- course -----------------------------------------------------------
@@ -193,6 +196,7 @@ const EXAMINATION_CARD = {
 const EXAMINATION_DETAIL = {
   ...EXAMINATION_CARD,
   seo: SEO,
+  notification: { populate: '*' },
   important_links: { populate: '*' },
   universities: { populate: UNIVERSITY_CARD },
   university_contents: {
@@ -222,9 +226,12 @@ const BLOG_DETAIL = {
   ...BLOG_CARD,
   seo: SEO,
   download: FILE,
+  body_html: { populate: '*' },
   courses: TAXONOMY,
   exams: TAXONOMY,
   streams: TAXONOMY,
+  universities: { fields: ['name', 'slug'] },
+  programs: { fields: ['name', 'slug'] },
 } satisfies Populate;
 
 // --- Q&A -------------------------------------------------------------------
@@ -274,7 +281,19 @@ const MENTOR_DETAIL = {
   availability: { populate: '*' },
 } satisfies Populate;
 
-// --- editorial single types ------------------------------------------------
+// --- editorial single types & settings -------------------------------------
+
+const SITE_SETTING = {
+  logo: IMAGE,
+  logo_inverse: IMAGE,
+  brand_mark: IMAGE,
+  default_seo: SEO,
+} satisfies Populate;
+
+const LEGAL = {
+  seo: SEO,
+  body_html: { populate: '*' },
+} satisfies Populate;
 
 const ABOUT_PAGE = {
   seo: SEO,
@@ -287,6 +306,11 @@ const ABOUT_PAGE = {
       'contact.rp-contact': {
         populate: { cards: { populate: { button: { populate: '*' } } } },
       },
+      'common.rich-text': { populate: '*' },
+      'common.custom-section': { populate: { image: IMAGE } },
+      'common.html-section': { populate: '*' },
+      'common.highlight-list': { populate: { items: { populate: '*' } } },
+      'college.faq-section': { populate: { faqs: { populate: '*' } } },
     },
   },
 } satisfies Populate;
@@ -305,11 +329,18 @@ const CONTACT_PAGE = {
           sociallinks: { populate: { socials: { fields: ['name', 'link', 'icon'] } } },
         },
       },
+      'common.rich-text': { populate: '*' },
+      'common.custom-section': { populate: { image: IMAGE } },
+      'common.html-section': { populate: '*' },
+      'common.highlight-list': { populate: { items: { populate: '*' } } },
+      'college.faq-section': { populate: { faqs: { populate: '*' } } },
     },
   },
 } satisfies Populate;
 
 export const PRESETS = {
+  'site-setting': { card: SITE_SETTING, detail: SITE_SETTING },
+  legal: { card: LEGAL, detail: LEGAL },
   university: { card: UNIVERSITY_CARD, detail: UNIVERSITY_DETAIL, homepage: UNIVERSITY_HOMEPAGE },
   'about-us': { card: ABOUT_PAGE, detail: ABOUT_PAGE },
   'contact-us': { card: CONTACT_PAGE, detail: CONTACT_PAGE },

@@ -15,7 +15,7 @@ import { SingleEditor, PUBLICATION_TABS_LABEL } from './components/SingleEditor'
  * A panel that says "Welcome to Strapi" reads as someone else's software and
  * invites the question of whether they are in the right place at all, so the
  * two logos, the tab title and the handful of Strapi-branded strings are
- * replaced with Agrico's.
+ * replaced with Agrishodh's.
  *
  * Only the branding is overridden. Every other string still falls through to
  * Strapi's own translations, so nothing breaks when the CMS is upgraded and new
@@ -26,24 +26,24 @@ import { SingleEditor, PUBLICATION_TABS_LABEL } from './components/SingleEditor'
  * during `strapi build`, which is why the PNG import resolves here and would not
  * in server code.
  */
-const rsTheme = {
+const agrishodhTheme = {
   ...lightTheme,
   colors: {
     ...lightTheme.colors,
-    primary100: '#FCFAF5', primary200: '#E6DED5', primary500: '#B34250',
-    primary600: '#A22334', primary700: '#882638',
-    buttonPrimary500: '#A22334', buttonPrimary600: '#882638',
-    neutral0: '#FFFFFF', neutral100: '#FCFAF5', neutral150: '#F2EEE8',
-    neutral200: '#E6DED5', neutral700: '#6B6260', neutral800: '#615552',
-    neutral900: '#615552', neutral1000: '#615552',
+    primary100: '#E9F2EC', primary200: '#DCE9BB', primary500: '#1D6B54',
+    primary600: '#124B3B', primary700: '#0E3C2F',
+    buttonPrimary500: '#124B3B', buttonPrimary600: '#0E3C2F',
+    neutral0: '#FFFFFF', neutral100: '#E9F2EC', neutral150: '#E9F2EC',
+    neutral200: '#DCE9BB', neutral700: '#183A31', neutral800: '#183A31',
+    neutral900: '#183A31', neutral1000: '#183A31',
   },
 };
 
 export default {
   config: {
     auth: { logo },
-    // The approved ivory canvas is retained even for a dark OS preference.
-    theme: { light: rsTheme, dark: rsTheme },
+    // The approved AgriTech canvas is retained even for a dark OS preference.
+    theme: { light: agrishodhTheme, dark: agrishodhTheme },
 
     // Sidebar, shown next to the project name on every page.
     menu: { logo: brandMark },
@@ -55,17 +55,17 @@ export default {
     translations: {
       en: {
         'content-manager.containers.edit.tabs.label': PUBLICATION_TABS_LABEL,
-        'Auth.form.welcome.title': 'Welcome to Agrico',
-        'Auth.form.welcome.subtitle': 'Log in to your Agrico account',
-        'app.components.LeftMenu.navbrand.title': 'Agrico',
+        'Auth.form.welcome.title': 'Welcome to Agrishodh',
+        'Auth.form.welcome.subtitle': 'Log in to your Agrishodh account',
+        'app.components.LeftMenu.navbrand.title': 'Agrishodh',
         'app.components.LeftMenu.navbrand.workplace': 'Content Manager',
-        'Auth.form.register.subtitle': 'Create your Agrico CMS account.',
-        'Auth.form.button.login.strapi': 'Log in to Agrico',
+        'Auth.form.register.subtitle': 'Create your Agrishodh CMS account.',
+        'Auth.form.button.login.strapi': 'Log in to Agrishodh',
         'Settings.application.strapi-version': 'CMS version',
         'Settings.application.strapiVersion': 'CMS version',
-        'Settings.permissions.users.listview.header.subtitle': 'Users with access to the Agrico CMS',
-        'tours.overview.subtitle': 'Manage your Agrico content.',
-        'components.AutoReloadBlocker.description': 'Start the Agrico CMS with one of the following commands:',
+        'Settings.permissions.users.listview.header.subtitle': 'Users with access to the Agrishodh CMS',
+        'tours.overview.subtitle': 'Manage your Agrishodh content.',
+        'components.AutoReloadBlocker.description': 'Start the Agrishodh CMS with one of the following commands:',
         'app.components.BlockLink.blog.content': 'Read CMS news and updates.',
         'app.components.BlockLink.tutorial.content': 'Learn how to manage your content.',
         'HomePage.widget.deploy-now.description': 'CMS deployment',
@@ -77,8 +77,8 @@ export default {
     app.customFields.register({
       name: 'html-css-preview',
       type: 'json',
-      intlLabel: { id: 'rs.html-css-preview.label', defaultMessage: 'HTML & CSS with live preview' },
-      intlDescription: { id: 'rs.html-css-preview.description', defaultMessage: 'Write HTML and CSS, then preview desktop and mobile layouts.' },
+      intlLabel: { id: 'agrishodh.html-css-preview.label', defaultMessage: 'HTML & CSS with live preview' },
+      intlDescription: { id: 'agrishodh.html-css-preview.description', defaultMessage: 'Write HTML and CSS, then preview desktop and mobile layouts.' },
       components: {
         Input: async () => import('./components/HtmlCssPreviewInput').then((module) => ({ default: module.HtmlCssPreviewInput as unknown as ComponentType })),
       },
@@ -90,7 +90,7 @@ export default {
     apis.addEditViewSidePanel([EntryInformation]);
     // The actions zone is mounted on desktop and in the mobile action header.
     contentManager.injectComponent('editView', 'right-links', {
-      name: 'rs-education-single-editor',
+      name: 'agrishodh-single-editor',
       Component: SingleEditor,
     });
     /**
@@ -107,7 +107,7 @@ export default {
     const STRAPI_NAME = /\bStrapi\b/g;
 
     const rebrandTitle = () => {
-      const title = document.title.replace(STRAPI_NAME, 'Agrico');
+      const title = document.title.replace(STRAPI_NAME, 'Agrishodh');
       if (title !== document.title) document.title = title;
     };
 

@@ -76,6 +76,7 @@ const SLUG_ROUTE_TYPES = [
   'examination',
   'scheme',
   'blog',
+  'legal',
   'question',
   'mentor-profile',
 ] as const;
