@@ -1,4 +1,4 @@
-# Agrico backend
+# Agrishodh backend
 
 Independent local copy of RS Education, created 29 October 2026.
 
@@ -14,4 +14,4 @@ Source design/layout is inherited. Client contacts, approved artwork, real conte
 
 No Git remote is configured; this folder is an independent working copy.
 
-Start both local servers after building the backend: powershell -ExecutionPolicy Bypass -File D:/agrico-backend/scripts/start-client.ps1. Logs and process IDs are in the backend/frontend logs folders. Run it once per session.
+Start both local servers after building the backend: powershell -ExecutionPolicy Bypass -File D:/agrishodh-backend/scripts/start-client.ps1. Logs and process IDs are in the backend/frontend logs folders. Run it once per session.
