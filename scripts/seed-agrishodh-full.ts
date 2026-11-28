@@ -1592,7 +1592,7 @@ const TESTIMONIALS_DATA = [
   {
     name: 'Ananya Mishra',
     slug: 'ananya-mishra-iari',
-    quote: 'My mentor session clarified how ICAR AIEEA-PG subject groups work and which fellowships I qualified for. The source-linked guides gave me complete confidence for Pusa Institute counselling.',
+    quote: "Agrishodh's admissions guidance clarified how ICAR AIEEA-PG subject groups work and which fellowships I qualified for. The source-linked guides gave me complete confidence for Pusa Institute counselling.",
     role: 'M.Sc. Agronomy · ICAR-IARI New Delhi',
     rating: 5,
     universitySlug: 'indian-agricultural-research-institute',
@@ -2107,8 +2107,8 @@ async function main() {
         fileName: 'agrishodh-hero-campus.png',
         eyebrow: 'India’s agriculture education platform',
         tag: 'Degree Explorer',
-        heading: 'Study agriculture.\nEngineer your next step.',
-        description: 'Find your degree, compare universities and get admission guidance.',
+        heading: 'Field Labs & Research Farms Across 77 SAUs',
+        description: 'Verify ICAR accreditation, farm infrastructure, and lab facilities before applying.',
         image_alt: 'University students learning together with a teaching drone and a laptop in an agriculture engineering studio',
         link: '#programmes',
         cta_label: 'Degree Explorer',
@@ -3186,6 +3186,7 @@ async function main() {
       .filter((id): id is string => Boolean(id))
       .map((id) => ({ university: ref(id) }));
 
+    const learningFieldAsset = slideAssetByFileName.get('agrishodh-banner-field-engineering.jpg') ?? workshopAsset;
     const homeDocs = app.documents('api::home.home');
     const existingHome = (await homeDocs.findFirst({ status: 'published' } as never)) ?? (await homeDocs.findFirst());
 
@@ -3249,13 +3250,13 @@ async function main() {
           { label: 'Facilities', icon: 'Building2', action: 'guide', guideId: 'university-learning' },
         ],
       },
-      ...(workshopAsset ? { learning_photo: workshopAsset.id } : {}),
+      ...(learningFieldAsset ? { learning_photo: learningFieldAsset.id } : {}),
       learning_section: {
         eyebrow: 'Study areas & practical learning',
         heading: 'Learn the technology behind modern agriculture.',
         cta_label: 'Explore study areas',
-        photo_url: workshopAsset?.url || '/images/agrishodh/agritech-workshop.png',
-        photo_alt: 'Students and an instructor examining a teaching drone in a university engineering workshop',
+        photo_url: learningFieldAsset?.url || '/uploads/agrishodh_banner_field_engineering_c549e4351a.jpg',
+        photo_alt: 'Indian agriculture students in an experimental university field with a modern smart tractor and irrigation equipment',
         items: [
           {
             icon: 'Drone',
@@ -3367,6 +3368,30 @@ async function main() {
           'Clear answers on agricultural streams, ICAR accreditation, entrance exams, and university comparisons.',
         cta_label: 'Request free counselling',
         cta_link: '#guidance',
+      },
+      exams_header: {
+        eyebrow: 'Entrance Examinations',
+        heading: 'Agriculture Entrance Exams',
+        cta_label: 'Explore all exams',
+        cta_link: '/exams',
+      },
+      scholarships_header: {
+        eyebrow: 'Scholarships & Fellowships',
+        heading: 'Fund Your Agriculture Degree',
+        cta_label: 'View all scholarships',
+        cta_link: '/scholarships',
+      },
+      qna_header: {
+        eyebrow: 'Peer & Advisor Q&A',
+        heading: 'Questions from Agriculture Aspirants',
+        cta_label: 'Browse Q&A',
+        cta_link: '/qna',
+      },
+      testimonials_header: {
+        eyebrow: 'Student Voices',
+        heading: 'From Agrishodh Campuses',
+        cta_label: 'Compare universities',
+        cta_link: '/compare',
       },
       faqs: HOME_FAQS,
       guidance_section: {
@@ -3484,7 +3509,10 @@ async function main() {
         guides: true,
         howItWorks: true,
         testimonials: true,
-        mentors: true,
+        mentors: false,
+        exams: true,
+        scholarships: true,
+        qna: true,
         faq: true,
         news: true,
         blogs: true,

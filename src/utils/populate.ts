@@ -77,6 +77,8 @@ const UNIVERSITY_CARD = {
   logo: IMAGE,
   card_logo: IMAGE,
   fav_icon: IMAGE,
+  image: IMAGE,
+  programs: { fields: ['name', 'slug', 'short_name'] },
   ownership_type: TAXONOMY,
   course_modes: TAXONOMY,
   approvals: TAXONOMY,
