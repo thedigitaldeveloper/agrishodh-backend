@@ -13,15 +13,12 @@
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
-    "seed:dev": "tsx scripts/seed-rs-local.ts",
+    "seed:dev": "tsx scripts/seed-agrishodh-full.ts",
     "verify:auth": "node scripts/verify-auth.mjs",
     "verify:password-recovery": "node scripts/verify-password-recovery.cjs",
     "repair:university-drafts": "node scripts/repair-university-draft-relations.mjs",
-    "seed:local": "tsx scripts/seed-rs-local.ts",
-    "seed:agrishodh": "tsx scripts/seed-agrishodh-full.ts",
-    "configure:local": "tsx scripts/configure-rs-local.ts",
-    "configure:home": "tsx scripts/configure-rs-home-local.ts",
-    "configure:media": "tsx scripts/configure-rs-media-local.ts"
+    "seed:local": "tsx scripts/seed-agrishodh-full.ts",
+    "seed:agrishodh": "tsx scripts/seed-agrishodh-full.ts"
   },
   "dependencies": {
     "@strapi/database": "5.52.3",

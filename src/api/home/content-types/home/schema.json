@@ -176,7 +176,7 @@
     },
     "section_visibility": {
       "type": "json",
-      "description": "Optional section switches. Use false to hide a section: programmes, universities, compare, spotlight, services, howItWorks, testimonials, mentors, faq, news, blogs, callback. Unset keys remain visible."
+      "description": "Optional section switches. Use false to hide a section: programmes, universities, compare, spotlight, services, learning, admissions, pathways, guides, howItWorks, testimonials, mentors, faq, news, blogs, callback. Unset keys remain visible."
     },
     "featured_news": {
       "type": "component",
@@ -251,6 +251,25 @@
     },
     "detail_defaults": {
       "type": "json"
+    },
+    "services_eyebrow": {
+      "type": "string"
+    },
+    "learning_photo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "guidance_illustration": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

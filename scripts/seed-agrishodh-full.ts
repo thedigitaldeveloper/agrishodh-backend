@@ -19,7 +19,15 @@ import path from 'node:path';
 
 config({ path: path.resolve(process.cwd(), '.env') });
 
-const FRONTEND_DIR = path.resolve(process.cwd(), '../agrico-frontend');
+const FRONTEND_DIR = path.resolve(
+  process.cwd(),
+  process.env.FRONTEND_DIR || '../agrishodh-frontend'
+);
+if (!fs.existsSync(FRONTEND_DIR)) {
+  throw new Error(
+    `FRONTEND_DIR does not exist: ${FRONTEND_DIR}. Set FRONTEND_DIR to the agrishodh-frontend root.`
+  );
+}
 const PROGRAMMES_DIR = path.join(FRONTEND_DIR, 'docs/content/programmes-2026-11-01');
 const PUB_RUNTIME_PATH = path.join(
   FRONTEND_DIR,
@@ -101,7 +109,7 @@ const ref = (documentId: string) => ({ documentId });
 const refs = (documentIds: string[]) => documentIds.map((documentId) => ({ documentId }));
 
 // ---------------------------------------------------------------------------
-// Source Datasets (Synced with agrico-frontend & Rebranded to Agrishodh)
+// Source Datasets (Synced with agrishodh-frontend & Rebranded to Agrishodh)
 // ---------------------------------------------------------------------------
 interface ProgrammeMeta {
   id: string;
@@ -608,8 +616,16 @@ const EXAMS_DATA = [
     examination_date: '2026-05-15T00:00:00.000Z',
     registration_fee: '₹1,000 (General) / ₹900 (OBC-NCL/EWS) / ₹800 (SC/ST/PwBD)',
     position: 1,
-    streamSlugs: ['agriculture', 'agricultural-engineering'],
+    streamSlugs: ['agriculture', 'agricultural-engineering', 'horticulture'],
     courseSlugs: ['bsc-agriculture', 'btech-agricultural-engineering', 'bsc-horticulture'],
+    universitySlugs: [
+      'punjab-agricultural-university',
+      'tamil-nadu-agricultural-university',
+      'indian-agricultural-research-institute',
+      'lovely-professional-university',
+      'chandigarh-university',
+      'centurion-university-of-technology-and-management',
+    ],
     description:
       'CUET (ICAR-UG) is conducted by the National Testing Agency (NTA) for admission to 20% All-India Quota seats across 63+ State Agricultural Universities (SAUs) and 100% seats at Central Agricultural Universities (RLBCAU Jhansi, RPCAU Pusa, CAU Imphal) and ICAR Deemed Universities (IARI, NDRI, IVRI, CIFE) across 11 undergraduate degree programmes including B.Sc. (Hons.) Agriculture, Horticulture, Forestry, Community Science, Sericulture, B.F.Sc., B.Tech. Agricultural Engineering, Dairy Technology, and Food Technology.',
     eligibility:
@@ -634,8 +650,15 @@ const EXAMS_DATA = [
     examination_date: '2026-06-29T00:00:00.000Z',
     registration_fee: '₹1,200 (General/OBC-NCL/EWS) / ₹625 (SC/ST/PwBD)',
     position: 2,
-    streamSlugs: ['agriculture', 'agricultural-engineering'],
+    streamSlugs: ['agriculture', 'agricultural-engineering', 'horticulture'],
     courseSlugs: ['msc-agriculture'],
+    universitySlugs: [
+      'indian-agricultural-research-institute',
+      'punjab-agricultural-university',
+      'tamil-nadu-agricultural-university',
+      'lovely-professional-university',
+      'siksha-o-anusandhan',
+    ],
     description:
       'ICAR AIEEA (PG) is the national computer-based entrance test conducted by NTA for admission to 30% All-India Quota seats in Master’s degree programmes (M.Sc. Agriculture, Horticulture, Forestry, M.Tech. Agricultural Engineering, M.V.Sc., M.F.Sc.) at State and Central Agricultural Universities, and 100% seats at ICAR Deemed Universities (IARI, IVRI, NDRI, CIFE). Top qualifiers also receive the ICAR PG Scholarship (₹12,640/month) or National Talent Scholarship (₹5,000/month).',
     eligibility:
@@ -661,6 +684,11 @@ const EXAMS_DATA = [
     position: 3,
     streamSlugs: ['agriculture'],
     courseSlugs: ['msc-agriculture'],
+    universitySlugs: [
+      'indian-agricultural-research-institute',
+      'punjab-agricultural-university',
+      'tamil-nadu-agricultural-university',
+    ],
     description:
       'ICAR AICE-JRF/SRF (Ph.D.) is the national doctoral entrance examination for admission to Ph.D. programmes in 72+ specialised disciplines of Crop Sciences, Horticulture, Natural Resource Management, Agricultural Engineering, Animal & Veterinary Sciences, Fisheries, and Agricultural Economics across ICAR Deemed Universities and SAUs.',
     eligibility:
@@ -683,6 +711,7 @@ const EXAMS_DATA = [
     position: 4,
     streamSlugs: ['veterinary-science-animal-husbandry'],
     courseSlugs: ['bvsc-animal-husbandry'],
+    universitySlugs: ['khalsa-college-of-veterinary-and-animal-sciences'],
     description:
       'NEET-UG scores are used by the Veterinary Council of India (VCI) for counselling to 15% All-India Quota seats in the 5.5-year Bachelor of Veterinary Science & Animal Husbandry (B.V.Sc. & A.H.) degree across all VCI-recognised Government and Private Veterinary Colleges in India, as well as several state veterinary counselling boards.',
     eligibility:
@@ -708,6 +737,7 @@ const EXAMS_DATA = [
     position: 5,
     streamSlugs: ['agriculture', 'agricultural-engineering'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: ['udai-pratap-college', 'tilak-dhari-pg-college'],
     description:
       'UPCATET is the joint state entrance test conducted on a rotational basis by Uttar Pradesh’s five State Agricultural Universities — CSAUA&T Kanpur, ANDUA&T Ayodhya, SVPUA&T Meerut, BUAT Banda, and MGUAT Kushinagar — for UG, PG, and Ph.D. admissions in Agriculture, Horticulture, Forestry, Veterinary Science, Fisheries, Dairy & Agricultural Engineering.',
     eligibility:
@@ -721,7 +751,7 @@ const EXAMS_DATA = [
     exam_mode: 'Offline',
     exam_level: 'State (Rajasthan)',
     conducting_body: 'Rajasthan State Agricultural Universities',
-    official_website: 'https://www.jetauj2024.com/',
+    official_website: 'https://www.jetauj2026.com/',
     form_start_date: '2026-03-14T00:00:00.000Z',
     form_closing_date: '2026-04-30T00:00:00.000Z',
     admit_card_date: '2026-05-24T00:00:00.000Z',
@@ -730,11 +760,23 @@ const EXAMS_DATA = [
     position: 6,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: [
+      'vivekananda-global-university',
+      'suresh-gyan-vihar-university',
+      'jaipur-national-university',
+      'jagan-nath-university-jaipur',
+      'rnb-global-university',
+      'bhupal-nobles-university',
+      'janardan-rai-nagar-rajasthan-vidyapeeth',
+    ],
     description:
       'Rajasthan JET is conducted for admission to B.Sc. (Hons.) Agriculture, Horticulture, Forestry, Community Science, B.F.Sc., B.Tech. Dairy Technology, and B.Tech. Food Technology across Rajasthan’s five SAUs (SKNAU Jobner, MPUAT Udaipur, SKRAU Bikaner, AU Jodhpur, AU Kota) and participating private agriculture universities in Rajasthan.',
     eligibility:
       '10+2 with Agriculture, Biology, Chemistry, Mathematics, or Physics combinations with at least 50% aggregate marks (45% for SC/ST/OBC-NCL).',
-    important_links: [{ name: 'AU Jodhpur / JET Agriculture Portal', link: 'https://www.jetauj2024.com/', target: '_blank', type: 'external' }],
+    important_links: [
+      { name: 'AU Jodhpur / JET Agriculture Portal', link: 'https://www.jetauj2026.com/', target: '_blank', type: 'external' },
+      { name: 'Agriculture University, Jodhpur', link: 'https://www.aujodhpur.ac.in/', target: '_blank', type: 'external' },
+    ],
   },
   {
     name: 'MP PAT',
@@ -752,6 +794,7 @@ const EXAMS_DATA = [
     position: 7,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: ['aks-university', 'itm-university-gwalior', 'rkdf-university-bhopal'],
     description:
       'Conducted by the Madhya Pradesh Employees Selection Board (MPESB), MP PAT is the state-level entrance test for admission to B.Sc. (Hons.) Agriculture, B.Sc. (Hons.) Horticulture, B.Sc. (Hons.) Forestry, and B.Tech. Agricultural Engineering at JNKVV Jabalpur and RVSKVV Gwalior.',
     eligibility: '10+2 pass with Physics, Chemistry and Biology / Mathematics / Agriculture from MPBSE or equivalent recognised board.',
@@ -773,6 +816,7 @@ const EXAMS_DATA = [
     position: 8,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: [],
     description:
       'CG PAT is conducted by CGPEB (CG Vyapam) for admission to B.Sc. (Hons.) Agriculture and B.Sc. (Hons.) Horticulture at constituent and affiliated colleges of Indira Gandhi Krishi Vishwavidyalaya (IGKV), Raipur and Mahatma Gandhi Udyaniki Evam Vaniki Vishwavidyalaya (MGUVV), Durg.',
     eligibility: '10+2 with Science (PCB/PCM) or Agriculture group from a recognised board.',
@@ -797,6 +841,7 @@ const EXAMS_DATA = [
     position: 9,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: ['shri-shivaji-agriculture-college'],
     description:
       'Maharashtra State CET Cell conducts MHT-CET (PCB/PCM), whose scores are used by MCAER Pune for Centralized Admission Process (CAP) into B.Sc. (Hons.) Agriculture, Horticulture, Forestry, Community Science, B.F.Sc., B.Tech. Agricultural Engineering, Food Technology, and Biotechnology across MPKV Rahuri, PDKV Akola, VNMKV Parbhani, and DBSKKV Dapoli.',
     eligibility: '10+2 with Physics, Chemistry and Biology/Mathematics with minimum 50% marks (40% for reserved categories in Maharashtra).',
@@ -821,6 +866,7 @@ const EXAMS_DATA = [
     position: 10,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: [],
     description:
       'Conducted by the Karnataka Examinations Authority (KEA), KCET governs admission to B.Sc. (Hons.) Agriculture, Sericulture, Forestry, Horticulture, Community Science, B.Tech. Agricultural Engineering, Dairy Technology, Food Technology, B.F.Sc., and B.V.Sc. & A.H. across UAS Bangalore, UAS Dharwad, UAS Raichur, KSNUAHS Shivamogga, UHS Bagalkot, and KVAFSU Bidar.',
     eligibility: '2nd PUC / 12th Standard with Physics, Chemistry, Biology and Mathematics (PCBM required for most Farm Science degrees in Karnataka).',
@@ -842,6 +888,14 @@ const EXAMS_DATA = [
     position: 11,
     streamSlugs: ['agriculture'],
     courseSlugs: ['bsc-agriculture'],
+    universitySlugs: [
+      'sbvr-agricultural-college',
+      'n-s-agricultural-college',
+      'sri-krishnadevaraya-college-of-agricultural-sciences',
+      'sri-kinjarapu-yerran-naidu-college-of-agricultural-sciences',
+      'sr-university',
+      'malla-reddy-university',
+    ],
     description:
       'AP EAPCET and TG EAPCET (BiPC & MPC streams) are the state entrance examinations for admission into ANGRAU Guntur, PJTSAU Hyderabad, Dr. YSRHU, SKLTSHU, SVVU Tirupati, PVNRTVU Hyderabad, and APFU across B.Sc. (Hons.) Agriculture, Horticulture, B.V.Sc. & A.H., B.F.Sc., and B.Tech. Agricultural Engineering & Food Technology.',
     eligibility: 'Intermediate (10+2) pass with BiPC (Biology, Physics, Chemistry) or MPC (Mathematics, Physics, Chemistry) depending on the degree.',
@@ -866,6 +920,11 @@ const EXAMS_DATA = [
     position: 12,
     streamSlugs: ['agribusiness-management'],
     courseSlugs: ['mba-agribusiness'],
+    universitySlugs: [
+      'punjab-agricultural-university',
+      'tamil-nadu-agricultural-university',
+      'lovely-professional-university',
+    ],
     description:
       'Admissions to 2-year full-time campus MBA in Agribusiness Management and PGDM (Agri-Business) at IIM Ahmedabad (FABM), IIM Lucknow (ABM), MANAGE Hyderabad, NIAM Jaipur, IRMA Anand, BHU, PAU Ludhiana, TNAU Coimbatore, GBPUAT Pantnagar, and leading private universities accept CAT, XAT, CMAT, or ICAR AIEEA (PG) scores followed by Group Discussion and Personal Interview.',
     eligibility:
@@ -1131,7 +1190,7 @@ const SCHOLARSHIPS_DATA = [
     heading: 'Private Agriculture University Merit Scholarships (CUET, LPUNEST, CUCET, Class 12 & Defence)',
     provider: 'Participating ICAR-Accredited & UGC-Recognised Private Universities',
     benefit_amount: '15% to 100% waiver on semester tuition fee (subject to renewal CGPA rules)',
-    official_portal: '/agriculture-colleges',
+    official_portal: null,
     summary:
       'Leading private agricultural universities (including Lovely Professional University, Chandigarh University, Centurion University, Guru Kashi University, SGT University, Shoolini University, GLA University, and Suresh Gyan Vihar University) offer structured semester tuition fee waivers based on CUET (UG) percentile, university scholarship tests (LPUNEST / CUCET), Class 12 board aggregate, sports achievements, and defence/farmer family categories.',
     eligibility_notes: [
@@ -1678,6 +1737,145 @@ const LEGAL_PAGES_DATA = [
   },
 ];
 
+interface UploadedAsset {
+  id: number;
+  url: string;
+}
+
+const MIME_BY_EXT: Record<string, string> = {
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+};
+
+function classifyInstitution(
+  inst: any,
+  programDocIdsBySlug: Map<string, string>,
+  streamMap: Record<string, string>,
+  courseMap: Record<string, string>,
+  approvalIcar: string,
+  approvalUgc: string,
+  examTagMap: Record<string, string>
+) {
+  const sections: any[] = Array.isArray(inst.sections) ? inst.sections : [];
+  const icarSec = sections.find((s) => s.id === 'icar-accreditation' || /icar|accreditation/i.test(s.heading || ''));
+  const icarText = [
+    icarSec?.heading || '',
+    ...(Array.isArray(icarSec?.paragraphs) ? icarSec.paragraphs : []),
+    JSON.stringify(icarSec?.table || ''),
+  ].join(' ');
+
+  const isNonIcarRajasthan =
+    String(inst.eyebrow || '').toLowerCase().includes('rajasthan agriculture university') ||
+    /established by an Act of the Rajasthan State Legislature/i.test(icarText);
+
+  const hasIcarAccreditation =
+    !isNonIcarRajasthan &&
+    !/does not (hold|have).*ICAR|not ICAR[- ]accredited/i.test(icarText) &&
+    /\b(ICAR\s+List|NAEAB|audited\s+ICAR\s+register|ICAR\s+lists|Recorded\s+term|validity\s+from)\b/i.test(icarText);
+
+  const approvals = hasIcarAccreditation ? [approvalIcar, approvalUgc] : [approvalUgc];
+
+  const progSec = sections.find((s) => s.id === 'programmes-fees') || sections.find((s) => /programme|degree|course/i.test(s.heading || ''));
+  const rawLabels: string[] = [];
+  for (const row of progSec?.table?.rows || []) {
+    if (Array.isArray(row) && typeof row[0] === 'string' && row[0].trim()) {
+      rawLabels.push(row[0].trim());
+    }
+  }
+  for (const row of icarSec?.table?.rows || []) {
+    if (Array.isArray(row) && typeof row[1] === 'string' && row[1].trim()) {
+      rawLabels.push(row[1].trim());
+    }
+  }
+  if (!rawLabels.length) {
+    rawLabels.push([inst.eyebrow, inst.description, inst.summary].filter(Boolean).join(' '));
+  }
+
+  const streamIds = new Set<string>();
+  const courseIds = new Set<string>();
+  const programIds = new Set<string>();
+  const examIds = new Set<string>();
+
+  const addProg = (progSlug: string, courseSlug: string, streamKey: string, isPg = false, isVet = false) => {
+    const pId = programDocIdsBySlug.get(progSlug);
+    if (pId) programIds.add(pId);
+    if (courseMap[courseSlug]) courseIds.add(courseMap[courseSlug]);
+    if (streamMap[streamKey]) streamIds.add(streamMap[streamKey]);
+    if (isVet) {
+      if (examTagMap['neet-ug-veterinary']) examIds.add(examTagMap['neet-ug-veterinary']);
+    } else if (isPg) {
+      if (examTagMap['icar-aieea-pg']) examIds.add(examTagMap['icar-aieea-pg']);
+    } else if (examTagMap['icar-cuet-ug']) {
+      examIds.add(examTagMap['icar-cuet-ug']);
+    }
+  };
+
+  const isVeterinaryOnly =
+    inst.slug === 'khalsa-college-of-veterinary-and-animal-sciences' ||
+    String(inst.eyebrow || '').toLowerCase().includes('veterinary');
+
+  if (isVeterinaryOnly) {
+    addProg('bvsc-animal-husbandry', 'bvsc-animal-husbandry', 'veterinary-science-animal-husbandry', false, true);
+  } else {
+    for (const label of rawLabels) {
+      const lower = label.toLowerCase();
+      if (/b\.?v\.?sc|veterinary/i.test(lower)) {
+        addProg('bvsc-animal-husbandry', 'bvsc-animal-husbandry', 'veterinary-science-animal-husbandry', false, true);
+      }
+      if (/agricultural engineering/i.test(lower)) {
+        addProg('btech-agricultural-engineering', 'btech-agricultural-engineering', 'agricultural-engineering');
+      }
+      if (/b\.?f\.?sc|fisheries/i.test(lower)) {
+        addProg('bfsc-fisheries-science', 'bfsc-fisheries-science', 'fisheries-science');
+      }
+      if (/mba\s*agribusiness|agribusiness management/i.test(lower)) {
+        addProg('mba-agribusiness', 'mba-agribusiness', 'agribusiness-management', true);
+      } else if (/b\.?sc.*agribusiness/i.test(lower)) {
+        addProg('bsc-agribusiness', 'bsc-agribusiness', 'agribusiness-management');
+      }
+      if (/b\.?sc.*horticulture/i.test(lower)) {
+        addProg('bsc-horticulture', 'bsc-horticulture', 'horticulture');
+      }
+      if (/diploma.*agriculture/i.test(lower)) {
+        addProg('diploma-agriculture', 'diploma-agriculture', 'agriculture');
+      }
+      if (/m\.?sc/i.test(lower)) {
+        if (/agronomy/i.test(lower)) addProg('msc-agronomy', 'msc-agriculture', 'agriculture', true);
+        if (/genetics|plant breeding/i.test(lower)) addProg('msc-genetics-plant-breeding', 'msc-agriculture', 'agriculture', true);
+        if (/entomology/i.test(lower)) addProg('msc-entomology', 'msc-agriculture', 'agriculture', true);
+        if (/plant pathology/i.test(lower)) addProg('msc-plant-pathology', 'msc-agriculture', 'agriculture', true);
+        if (/soil science/i.test(lower)) addProg('msc-soil-science', 'msc-agriculture', 'agriculture', true);
+        if (/agricultural economics/i.test(lower)) addProg('msc-agricultural-economics', 'msc-agriculture', 'agriculture', true);
+        if (/extension/i.test(lower)) addProg('msc-agricultural-extension', 'msc-agriculture', 'agriculture', true);
+        if (/fruit science/i.test(lower)) addProg('msc-fruit-science', 'msc-agriculture', 'horticulture', true);
+        if (/vegetable science/i.test(lower)) addProg('msc-vegetable-science', 'msc-agriculture', 'horticulture', true);
+        if (/floriculture/i.test(lower)) addProg('msc-floriculture-landscaping', 'msc-agriculture', 'horticulture', true);
+        if (/horticulture/i.test(lower) && !/fruit|vegetable|floriculture/i.test(lower)) {
+          addProg('msc-fruit-science', 'msc-agriculture', 'horticulture', true);
+        }
+      }
+      if (/b\.?sc.*agriculture|bachelor.*agriculture|agriculture education/i.test(lower)) {
+        addProg('bsc-agriculture', 'bsc-agriculture', 'agriculture');
+      }
+    }
+
+    if (!streamIds.size) {
+      addProg('bsc-agriculture', 'bsc-agriculture', 'agriculture');
+    }
+  }
+
+  return {
+    approvals: refs(approvals),
+    streams: refs([...streamIds]),
+    courses: refs([...courseIds]),
+    programs: refs([...programIds]),
+    exams: refs([...examIds]),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Main Execution
 // ---------------------------------------------------------------------------
@@ -1686,13 +1884,18 @@ async function main() {
   const appContext = await compileStrapi();
   const app = await createStrapi(appContext).load();
 
+  const dbName = process.env.DATABASE_NAME || 'agrico';
   const dbConn = await mysql.createConnection({
     host: process.env.DATABASE_HOST || '127.0.0.1',
     port: Number(process.env.DATABASE_PORT || 3306),
     user: process.env.DATABASE_USERNAME || 'agrico',
     password: process.env.DATABASE_PASSWORD || '',
-    database: process.env.DATABASE_NAME || 'agrico',
+    database: dbName,
   });
+
+  const contactEmail = process.env.AGRISHODH_CONTACT_EMAIL?.trim() || 'admissions@agrishodh.com';
+  const contactPhone = process.env.AGRISHODH_CONTACT_PHONE?.trim() || '+91 98765 43210';
+  const envWhatsapp = process.env.AGRISHODH_WHATSAPP_NUMBER?.replace(/\D/g, '');
 
   try {
     // Generic idempotent upsert helper for collection types with `slug`
@@ -1729,23 +1932,29 @@ async function main() {
 
     // Upload helper for local frontend assets (idempotent by filename)
     const uploadLocalAsset = async (
-      relPathFromPublic: string,
+      relPathsFromPublic: string | string[],
       fileName: string,
       altText: string
-    ): Promise<number | null> => {
-      const fullPath = path.join(FRONTEND_DIR, 'public', relPathFromPublic);
-      if (!fs.existsSync(fullPath)) {
-        console.warn(`[media] Missing local asset: ${fullPath}`);
-        return null;
-      }
+    ): Promise<UploadedAsset | null> => {
       const existing = await app.db.query('plugin::upload.file').findOne({
         where: { name: fileName },
       });
-      if (existing) return existing.id as number;
+      if (existing) {
+        return { id: existing.id as number, url: String(existing.url || '') };
+      }
+
+      const candidates = Array.isArray(relPathsFromPublic) ? relPathsFromPublic : [relPathsFromPublic];
+      const fullPath = candidates
+        .map((rel) => path.join(FRONTEND_DIR, 'public', rel))
+        .find((p) => fs.existsSync(p));
+      if (!fullPath) {
+        console.warn(`[media] Missing local asset (${fileName}): tried ${candidates.join(', ')}`);
+        return null;
+      }
 
       const stat = fs.statSync(fullPath);
       const ext = path.extname(fileName).toLowerCase();
-      const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+      const mime = MIME_BY_EXT[ext] || 'image/jpeg';
       const uploadService = app.plugin('upload').service('upload');
       const [uploaded] = await uploadService.upload({
         data: {
@@ -1763,7 +1972,7 @@ async function main() {
           size: stat.size,
         },
       });
-      return uploaded?.id ? (uploaded.id as number) : null;
+      return uploaded?.id ? { id: uploaded.id as number, url: String(uploaded.url || '') } : null;
     };
 
     // -----------------------------------------------------------------------
@@ -1870,8 +2079,84 @@ async function main() {
       'icar-cuet-ug': await upsertTaxonomy('api::exam.exam', 'icar-cuet-ug', 'CUET (ICAR-UG)'),
       'icar-aieea-pg': await upsertTaxonomy('api::exam.exam', 'icar-aieea-pg', 'ICAR AIEEA (PG)'),
       'icar-aice-jrf-srf': await upsertTaxonomy('api::exam.exam', 'icar-aice-jrf-srf', 'ICAR AICE-JRF/SRF'),
-      'neet-ug': await upsertTaxonomy('api::exam.exam', 'neet-ug', 'NEET-UG'),
+      'neet-ug-veterinary': await upsertTaxonomy('api::exam.exam', 'neet-ug-veterinary', 'NEET-UG (VCI B.V.Sc. Quota)'),
     };
+
+    // Upload branding, workshop & hero/campus banner assets up front
+    const logoAsset = await uploadLocalAsset('branding/agrishodh-logo.png', 'agrishodh-logo.png', 'Agrishodh logo');
+    const logoInverseAsset = await uploadLocalAsset(
+      'branding/agrishodh-logo-inverse.svg',
+      'agrishodh-logo-inverse.svg',
+      'Agrishodh inverse logo'
+    );
+    const markAsset = await uploadLocalAsset('branding/agrishodh-mark.png', 'agrishodh-mark.png', 'Agrishodh brand mark');
+    const socialAsset = await uploadLocalAsset(
+      'branding/agrishodh-social.png',
+      'agrishodh-social.png',
+      'Agrishodh social share image'
+    );
+    const workshopAsset = await uploadLocalAsset(
+      ['images/agrishodh/agritech-workshop.png', 'images/agrico/agritech-workshop.png'],
+      'agrishodh-agritech-workshop.png',
+      'Students and an instructor examining a teaching drone in a university engineering workshop'
+    );
+
+    const slideConfigs = [
+      {
+        files: ['images/agrishodh/hero-campus.png', 'images/agrico/hero-campus.png'],
+        fileName: 'agrishodh-hero-campus.png',
+        eyebrow: 'India’s agriculture education platform',
+        tag: 'Degree Explorer',
+        heading: 'Study agriculture.\nEngineer your next step.',
+        description: 'Find your degree, compare universities and get admission guidance.',
+        image_alt: 'University students learning together with a teaching drone and a laptop in an agriculture engineering studio',
+        link: '#programmes',
+        cta_label: 'Degree Explorer',
+        programSlug: 'bsc-agriculture',
+      },
+      {
+        files: ['images/agrishodh/banners/banner-2.jpg', 'images/agrico/banners/banner-2.jpg'],
+        fileName: 'agrishodh-banner-plant-science.jpg',
+        eyebrow: 'Plant science & crop innovation',
+        tag: 'Plant Science',
+        heading: 'Innovate with nature.\nLead crop discoveries.',
+        description: 'Connect classroom biology with experimental nurseries, tissue labs and research plots.',
+        image_alt: 'Indian university botany student and professor studying healthy green crop seedlings in a modern research greenhouse',
+        link: '#programmes',
+        cta_label: 'Plant Science',
+        programSlug: 'bsc-horticulture',
+      },
+      {
+        files: ['images/agrishodh/banners/banner-3.jpg', 'images/agrico/banners/banner-3.jpg'],
+        fileName: 'agrishodh-banner-field-engineering.jpg',
+        eyebrow: 'Precision farming & smart systems',
+        tag: 'Field Engineering',
+        heading: 'Learn modern agritech.\nDrive farm automation.',
+        description: 'Hands-on training in drone sensors, GIS mapping, precision machinery and smart irrigation.',
+        image_alt: 'Indian agriculture students in an experimental university field with a modern smart tractor and irrigation equipment',
+        link: '#programmes',
+        cta_label: 'Field Engineering',
+        programSlug: 'btech-agricultural-engineering',
+      },
+      {
+        files: ['images/agrishodh/banners/banner-4.jpg', 'images/agrico/banners/banner-4.jpg'],
+        fileName: 'agrishodh-banner-campus-life.jpg',
+        eyebrow: 'Verified institutions across India',
+        tag: 'Campus Life',
+        heading: 'Find the right campus.\nShape your future.',
+        description: 'Compare universities, campus life, ICAR recognition and admission details side by side.',
+        image_alt: 'Scenic view of a premier Indian agricultural university campus with lush green lawns and modern academic buildings',
+        link: '#universities',
+        cta_label: 'Campus Life',
+        programSlug: 'mba-agribusiness',
+      },
+    ];
+
+    const slideAssetByFileName = new Map<string, UploadedAsset>();
+    for (const s of slideConfigs) {
+      const asset = await uploadLocalAsset(s.files, s.fileName, s.image_alt);
+      if (asset) slideAssetByFileName.set(s.fileName, asset);
+    }
 
     // -----------------------------------------------------------------------
     // 1. Site Setting (api::site-setting.site-setting)
@@ -1880,9 +2165,11 @@ async function main() {
     const siteSettingDocs = app.documents('api::site-setting.site-setting');
     const existingSite = await siteSettingDocs.findFirst();
     const preservedWhatsapp =
-      existingSite?.whatsapp_number && /^[0-9]{10,15}$/.test(String(existingSite.whatsapp_number))
-        ? String(existingSite.whatsapp_number)
-        : '919876543210';
+      envWhatsapp && /^[0-9]{10,15}$/.test(envWhatsapp)
+        ? envWhatsapp
+        : existingSite?.whatsapp_number && /^[0-9]{10,15}$/.test(String(existingSite.whatsapp_number))
+          ? String(existingSite.whatsapp_number)
+          : '919876543210';
 
     const siteSettingPayload = {
       brand_name: 'Agrishodh',
@@ -1890,16 +2177,24 @@ async function main() {
       copyright_text: 'All rights reserved.',
       search_placeholder: 'Search programmes, universities…',
       header_cta_label: 'Talk to a counsellor',
+      header_sign_in_label: 'Sign in',
+      default_enquiry_program_label: 'Agriculture & AgriTech Degree Guidance',
+      enquiry_modal_trust_badges: ['ICAR-Aligned Info', 'Fee & Scholarship Check', 'Zero Spam Promise'],
       counselling_desk_name: 'Agrishodh Admission Desk',
       counselling_modal_title: 'Plan Your Agriculture Degree & Campus',
       counselling_modal_subtitle:
         'Compare ICAR-aligned universities, fee structures, scholarships and eligibility with a personal counsellor.',
       whatsapp_number: preservedWhatsapp,
-      contact_email: 'admissions@agrishodh.com',
-      contact_phone: '+91 98765 43210',
+      contact_email: contactEmail,
+      contact_phone: contactPhone,
       footer_tagline: 'Explore verified agriculture programmes, fee structures and admission notices across India.',
       office_address: 'New Delhi, India',
       office_hours: 'Mon–Sat, 9:30 AM – 6:30 PM IST',
+      ...(logoAsset ? { logo: logoAsset.id } : {}),
+      ...(logoInverseAsset ? { logo_inverse: logoInverseAsset.id } : {}),
+      ...(markAsset ? { brand_mark: markAsset.id } : {}),
+      ...(socialAsset ? { social_share_image: socialAsset.id } : {}),
+      ...(workshopAsset ? { default_programme_hero_image: workshopAsset.id } : {}),
       header_nav: [
         {
           label: 'Programmes',
@@ -2115,7 +2410,13 @@ async function main() {
         course_mode: ref(existing?.course_mode?.documentId || modeFullTime || modeRegular),
         course_type: ref(existing?.course_type?.documentId || (isDip ? typeDiploma : typeDegree)),
         duration_type: ref(existing?.duration_type?.documentId || durYears),
-        exams: refs([isPG ? examTagMap['icar-aieea-pg'] : examTagMap['icar-cuet-ug']]),
+        exams: refs([
+          slug === 'bvsc-animal-husbandry'
+            ? examTagMap['neet-ug-veterinary']
+            : isPG
+              ? examTagMap['icar-aieea-pg']
+              : examTagMap['icar-cuet-ug'],
+        ]),
         seo: {
           metaTitle: seoTitle,
           metaDescription: seoDesc,
@@ -2260,6 +2561,15 @@ async function main() {
       const establishedYear = Number.isFinite(estYearRaw) && estYearRaw >= 1800 && estYearRaw <= 2100 ? estYearRaw : null;
 
       const guideOverride = FLAGSHIP_UNIVERSITY_GUIDES.find((g) => g.slug === slug);
+      const classification = classifyInstitution(
+        inst,
+        programDocIdsBySlug,
+        streamMap,
+        courseMap,
+        approvalIcar,
+        approvalUgc,
+        examTagMap
+      );
 
       const uniDocId = await upsertBySlug('api::university.university', slug, {
         name: inst.name || inst.title,
@@ -2275,8 +2585,11 @@ async function main() {
         short_description: guideOverride?.description || inst.summary || inst.description || null,
         agriculture_content: inst,
         ownership_type: ref(ownershipId),
-        approvals: refs([approvalIcar, approvalUgc]),
-        streams: refs([streamMap.agriculture]),
+        approvals: classification.approvals,
+        streams: classification.streams,
+        courses: classification.courses,
+        programs: classification.programs,
+        exams: classification.exams,
         course_modes: refs([modeRegular]),
         course_types: refs([typeDegree]),
         show_apply_button: true,
@@ -2366,6 +2679,16 @@ async function main() {
             related_posts: [],
           };
 
+      const flagshipBannerFileMap: Record<string, string> = {
+        'punjab-agricultural-university': 'agrishodh-banner-field-engineering.jpg',
+        'tamil-nadu-agricultural-university': 'agrishodh-banner-campus-life.jpg',
+        'indian-agricultural-research-institute': 'agrishodh-banner-plant-science.jpg',
+      };
+      const flagshipBannerAsset = !inPubRuntime
+        ? slideAssetByFileName.get(flagshipBannerFileMap[g.slug] || 'agrishodh-hero-campus.png') ||
+          Array.from(slideAssetByFileName.values())[0]
+        : undefined;
+
       const uniDocId = await upsertBySlug('api::university.university', g.slug, {
         name: g.name,
         full_name: `${g.name} (${g.mark})`,
@@ -2377,6 +2700,7 @@ async function main() {
         position: idx + 1,
         rating: 4.9,
         short_mark: g.mark,
+        ...(flagshipBannerAsset ? { image: flagshipBannerAsset.id } : {}),
         official_website: g.source,
         admissions_url: g.admissions,
         short_description: g.description,
@@ -2433,17 +2757,65 @@ async function main() {
     console.log(`  -> Upserted ${(pubRuntime.states || []).length} state pages into master`);
 
     // -----------------------------------------------------------------------
+    // 4B. Editorial Posts (api::blog.blog) from publication-runtime.json
+    // -----------------------------------------------------------------------
+    console.log('[5B/8] Upserting editorial blogs, articles & news...');
+    const validBlogTypes = new Set(['Articles', 'News', 'Press release', 'Blog']);
+    let blogUpsertCount = 0;
+    for (const rawPost of pubRuntime.posts || []) {
+      const post = rebrandDeep(rawPost);
+      if (!post?.slug || !post?.title) continue;
+
+      const rawType = String(post.cms_type || post.kind || 'Articles');
+      const postType = validBlogTypes.has(rawType) ? rawType : 'Articles';
+      const sectionPath =
+        postType === 'Blog' ? 'blogs' : postType === 'News' || postType === 'Press release' ? 'news' : 'articles';
+      const canonicalPath = post.path || `/${sectionPath}/${post.slug}`;
+
+      const relatedUniIds: string[] = Array.isArray(post.related_universities)
+        ? (post.related_universities as any[])
+            .map((ru: any) => universityDocIdsBySlug.get(String(ru?.slug || '')))
+            .filter((id: string | undefined): id is string => Boolean(id))
+        : [];
+
+      const eventDateIso = post.event_date ? new Date(post.event_date).toISOString() : null;
+      const reviewedAtIso = post.reviewed_on ? new Date(post.reviewed_on).toISOString() : null;
+      const publishedDateIso = eventDateIso || reviewedAtIso || nowIso;
+
+      await upsertBySlug('api::blog.blog', post.slug, {
+        name: post.title,
+        description: post.description || post.summary || null,
+        type: postType,
+        author_name: post.byline || 'Agrishodh Editorial',
+        dateTime: publishedDateIso,
+        ...(reviewedAtIso ? { reviewed_at: reviewedAtIso } : {}),
+        long_description: blocks(post.summary || post.description || post.title),
+        editorial_content: post,
+        ...(relatedUniIds.length ? { universities: refs(Array.from(new Set(relatedUniIds))) } : {}),
+        seo: {
+          metaTitle: rebrandText(post.meta_title || `${post.title} | Agrishodh`).slice(0, 200),
+          metaDescription: rebrandText(post.description || post.summary || post.title).slice(0, 500),
+          keywords: `${post.title}, agriculture admissions, Agrishodh`,
+          metaRobots: 'index,follow',
+          canonicalURL: `https://agrishodh.com${canonicalPath}`,
+        },
+      });
+      blogUpsertCount++;
+    }
+    console.log(`  -> Upserted & published ${blogUpsertCount} editorial posts into blogs`);
+
+    // -----------------------------------------------------------------------
     // 5. Examinations (api::examination.examination), Scholarships (api::scheme.scheme), Q&A
     // -----------------------------------------------------------------------
     console.log('[6/8] Upserting examinations, scholarships, and Q&A...');
-    const examUniSlugs = [
-      'punjab-agricultural-university',
-      'tamil-nadu-agricultural-university',
-      'indian-agricultural-research-institute',
-      'lovely-professional-university',
-    ];
     for (const ex of EXAMS_DATA) {
       const details = buildExamDetails(ex);
+      const examStreamIds = (ex.streamSlugs || []).map((s) => streamMap[s]).filter(Boolean);
+      const examCourseIds = (ex.courseSlugs || []).map((c) => courseMap[c]).filter(Boolean);
+      const examUniIds = (ex.universitySlugs || [])
+        .map((u) => universityDocIdsBySlug.get(u))
+        .filter((id): id is string => Boolean(id));
+
       await upsertBySlug('api::examination.examination', ex.slug, {
         name: ex.name,
         full_name: ex.full_name,
@@ -2464,7 +2836,9 @@ async function main() {
         syllabus_highlights: details.syllabus_highlights,
         counselling_steps: details.counselling_steps,
         faqs: details.faqs,
-        // Note: courses/streams/universities on examination are oneToMany; link only where unique or skip overwriting
+        streams: refs(examStreamIds),
+        courses: refs(examCourseIds),
+        universities: refs(examUniIds),
         seo: {
           metaTitle: `${ex.name} — Exam Dates, Eligibility, Syllabus & Counselling | Agrishodh`.slice(0, 200),
           metaDescription: ex.description.slice(0, 500),
@@ -2510,11 +2884,20 @@ async function main() {
     }
 
     for (const q of QNA_DATA) {
+      const qStreamIds = (q.streamSlugs || []).map((s) => streamMap[s]).filter(Boolean);
+      const qCourseIds = (q.courseSlugs || []).map((c) => courseMap[c]).filter(Boolean);
+      const qUniIds = (q.universitySlugs || [])
+        .map((u) => universityDocIdsBySlug.get(u))
+        .filter((id): id is string => Boolean(id));
+
       const qDocId = await upsertBySlug('api::question.question', q.slug, {
         title: q.title,
         body: q.body,
         author_name: q.author_name,
         views: q.views,
+        streams: refs(qStreamIds),
+        courses: refs(qCourseIds),
+        universities: refs(qUniIds),
       });
 
       const existingAnswers = await app.documents('api::answer.answer').findMany({
@@ -2560,6 +2943,9 @@ async function main() {
     // -----------------------------------------------------------------------
     console.log('[7/8] Upserting mentors, testimonials, legal, about-us, contact-us, social...');
     for (const m of MENTORS_DATA) {
+      const mStreamIds = (m.streamSlugs || []).map((s) => streamMap[s]).filter(Boolean);
+      const mCourseIds = (m.courseSlugs || []).map((c) => courseMap[c]).filter(Boolean);
+
       await upsertBySlug('api::mentor-profile.mentor-profile', m.slug, {
         display_name: m.display_name,
         headline: m.headline,
@@ -2569,6 +2955,8 @@ async function main() {
         is_accepting_bookings: m.is_accepting_bookings,
         session_minutes: m.session_minutes,
         availability: DEFAULT_AVAILABILITY,
+        streams: refs(mStreamIds),
+        courses: refs(mCourseIds),
         seo: {
           metaTitle: `${m.display_name} — Agriculture Admission Mentor | Agrishodh`.slice(0, 200),
           metaDescription: m.headline.slice(0, 500),
@@ -2694,7 +3082,7 @@ async function main() {
           heading: 'Good campus decisions start with verified facts.',
           body: blocks(
             'Tell us which agricultural programme interests you—such as B.Sc. (Hons.) Agriculture, B.Tech. Agricultural Engineering, Horticulture, or MBA Agribusiness—and whether you are applying through CUET (ICAR-UG), a State CET, or direct university merit.',
-            'Email: admissions@agrishodh.com | Phone: +91 98765 43210 | Office Hours: Mon–Sat, 9:30 AM – 6:30 PM IST (New Delhi, India).'
+            `Email: ${contactEmail} | Phone: ${contactPhone} | Office Hours: Mon–Sat, 9:30 AM – 6:30 PM IST (New Delhi, India).`
           ),
         },
         {
@@ -2717,8 +3105,8 @@ async function main() {
         heading: 'Good campus decisions start with verified facts.',
         description:
           'Ask about an on-campus agriculture degree, ICAR accreditation, entrance exams, or university shortlisting. An academic advisor will get back to you.',
-        email: 'admissions@agrishodh.com',
-        phone: '+91 98765 43210',
+        email: contactEmail,
+        phone: contactPhone,
         address: 'New Delhi, India',
         hours: 'Mon – Sat · 9:30 AM to 6:30 PM IST',
       },
@@ -2751,60 +3139,9 @@ async function main() {
     // 7. Homepage (api::home.home) with Hero Slides & All New Fields
     // -----------------------------------------------------------------------
     console.log('[8/8] Updating homepage (api::home.home)...');
-    const slideConfigs = [
-      {
-        file: 'images/agrico/hero-campus.png',
-        fileName: 'agrishodh-hero-campus.png',
-        eyebrow: 'India’s agriculture education platform',
-        tag: 'Degree Explorer',
-        heading: 'Study agriculture.\nEngineer your next step.',
-        description: 'Find your degree, compare universities and get admission guidance.',
-        image_alt: 'University students learning together with a teaching drone and a laptop in an agriculture engineering studio',
-        link: '#programmes',
-        cta_label: 'Degree Explorer',
-        programSlug: 'bsc-agriculture',
-      },
-      {
-        file: 'images/agrico/banners/banner-2.jpg',
-        fileName: 'agrishodh-banner-plant-science.jpg',
-        eyebrow: 'Plant science & crop innovation',
-        tag: 'Plant Science',
-        heading: 'Innovate with nature.\nLead crop discoveries.',
-        description: 'Connect classroom biology with experimental nurseries, tissue labs and research plots.',
-        image_alt: 'Indian university botany student and professor studying healthy green crop seedlings in a modern research greenhouse',
-        link: '#programmes',
-        cta_label: 'Plant Science',
-        programSlug: 'bsc-horticulture',
-      },
-      {
-        file: 'images/agrico/banners/banner-3.jpg',
-        fileName: 'agrishodh-banner-field-engineering.jpg',
-        eyebrow: 'Precision farming & smart systems',
-        tag: 'Field Engineering',
-        heading: 'Learn modern agritech.\nDrive farm automation.',
-        description: 'Hands-on training in drone sensors, GIS mapping, precision machinery and smart irrigation.',
-        image_alt: 'Indian agriculture students in an experimental university field with a modern smart tractor and irrigation equipment',
-        link: '#programmes',
-        cta_label: 'Field Engineering',
-        programSlug: 'btech-agricultural-engineering',
-      },
-      {
-        file: 'images/agrico/banners/banner-4.jpg',
-        fileName: 'agrishodh-banner-campus-life.jpg',
-        eyebrow: 'Verified institutions across India',
-        tag: 'Campus Life',
-        heading: 'Find the right campus.\nShape your future.',
-        description: 'Compare universities, campus life, ICAR recognition and admission details side by side.',
-        image_alt: 'Scenic view of a premier Indian agricultural university campus with lush green lawns and modern academic buildings',
-        link: '#universities',
-        cta_label: 'Campus Life',
-        programSlug: 'mba-agribusiness',
-      },
-    ];
-
     const heroSlidesPayload = [];
     for (const s of slideConfigs) {
-      const imgId = await uploadLocalAsset(s.file, s.fileName, s.image_alt);
+      const imgAsset = slideAssetByFileName.get(s.fileName);
       const progId = programDocIdsBySlug.get(s.programSlug);
       heroSlidesPayload.push({
         eyebrow: s.eyebrow,
@@ -2813,7 +3150,7 @@ async function main() {
         description: s.description,
         image_alt: s.image_alt,
         media_type: 'image',
-        ...(imgId ? { desktop_image: imgId } : {}),
+        ...(imgAsset ? { desktop_image: imgAsset.id } : {}),
         link: s.link,
         link_target: 'self',
         cta_label: s.cta_label,
@@ -2868,6 +3205,7 @@ async function main() {
         { label: 'Free Counselling', programmeSlug: null, action: 'counselling' },
       ],
       hero_slides: heroSlidesPayload,
+      services_eyebrow: 'How Agrishodh helps you',
       service_links: [
         {
           title: 'Explore programmes',
@@ -2896,6 +3234,10 @@ async function main() {
       universities_header: {
         eyebrow: 'University directory',
         heading: 'Find the right campus for your course.',
+        description:
+          'Compare State Agricultural Universities, Central Deemed Institutes, and audited private campuses.',
+        cta_label: 'Explore all campuses',
+        cta_link: '/agriculture-colleges',
       },
       featured_universities: featuredUniversitiesPayload,
       campus_check_card: {
@@ -2907,11 +3249,12 @@ async function main() {
           { label: 'Facilities', icon: 'Building2', action: 'guide', guideId: 'university-learning' },
         ],
       },
+      ...(workshopAsset ? { learning_photo: workshopAsset.id } : {}),
       learning_section: {
         eyebrow: 'Study areas & practical learning',
         heading: 'Learn the technology behind modern agriculture.',
         cta_label: 'Explore study areas',
-        photo_url: '/images/agrico/agritech-workshop.png',
+        photo_url: workshopAsset?.url || '/images/agrishodh/agritech-workshop.png',
         photo_alt: 'Students and an instructor examining a teaching drone in a university engineering workshop',
         items: [
           {
@@ -2937,6 +3280,7 @@ async function main() {
       compare_header: {
         eyebrow: 'Make an informed choice',
         heading: 'Which agriculture pathway fits you?',
+        cta_label: 'Compare these programmes',
       },
       comparison_section: {
         rows: [
@@ -2996,6 +3340,7 @@ async function main() {
         eyebrow: 'From degree to career',
         heading: 'See where your studies could lead.',
         note: 'Explore programme-specific requirements and opportunities.',
+        columns: ['Degree programme', 'What you’ll study', 'Explore career areas', 'Actions'],
         programmeSlugs: ['bsc-agriculture', 'btech-agricultural-engineering', 'mba-agribusiness'],
       },
       guides_section: {
@@ -3018,6 +3363,10 @@ async function main() {
       faqs_header: {
         eyebrow: 'Common questions',
         heading: 'Find quick answers.',
+        description:
+          'Clear answers on agricultural streams, ICAR accreditation, entrance exams, and university comparisons.',
+        cta_label: 'Request free counselling',
+        cta_link: '#guidance',
       },
       faqs: HOME_FAQS,
       guidance_section: {
@@ -3088,6 +3437,40 @@ async function main() {
               'Yes. Share your academic background and programme interests with a counsellor to discuss your options and prepare questions for the university.',
           },
         ],
+        modalCopy: {
+          badge: 'Free Admission Guidance',
+          heading: 'Speak with an Agriculture Counsellor',
+          subheading:
+            'Get personalised clarity on curriculum, ICAR recognition, university cut-offs, fee structures, and application timelines.',
+          submitLabel: 'Request Free Counselling',
+          successHeading: 'Request Received!',
+          programmeCheckNote:
+            'Review the detailed ICAR curriculum, practical facilities (RAWE/ELP), eligibility requirements, fees and participating universities on our dedicated programme guide.',
+          comparisonNote:
+            'Use this as a starting point, then check programme-specific details with the university.',
+        },
+        universityQuestionsChecklist: [
+          { title: 'Curriculum', text: 'What subjects are covered? How much practical learning is included?' },
+          {
+            title: 'Eligibility & fees',
+            text: 'What are the academic requirements, admission route and total charges?',
+          },
+          {
+            title: 'Campus experience',
+            text: 'What learning facilities, accommodation and student support are available?',
+          },
+        ],
+        campusLearningChecklist: [
+          'What laboratories and practical facilities are used by your programme?',
+          'Are field visits, design projects or research opportunities part of the curriculum?',
+          'What accommodation and student support options are available?',
+        ],
+        universityCompareChecklist: [
+          'Review the programme curriculum',
+          'Explore laboratories and campus facilities',
+          'Check current fees and eligibility',
+          'Confirm the official admission process',
+        ],
       },
       section_visibility: {
         programmes: true,
@@ -3095,6 +3478,10 @@ async function main() {
         compare: true,
         spotlight: true,
         services: true,
+        learning: true,
+        admissions: true,
+        pathways: true,
+        guides: true,
         howItWorks: true,
         testimonials: true,
         mentors: true,
@@ -3127,7 +3514,11 @@ async function main() {
     // 8. Database-Wide Brand Cleanup via mysql2/promise
     // -----------------------------------------------------------------------
     console.log('[Cleanup] Running database-wide brand cleanup (Agrico/RS/Gedu/CollegeVidya -> Agrishodh)...');
-    const BRAND_DETECT_RE = /(Agrico|agrico\.in|RS Education|RS blog|GeduConnect|Gedu|CollegeVidya)/i;
+    const BRAND_DETECT_RE = /\b(Agrico|agrico\.in|RS Education|RS blog|GeduConnect|Gedu|CollegeVidya)\b/i;
+    const hasResidualBrand = (raw: string): boolean => {
+      if (!raw) return false;
+      return BRAND_DETECT_RE.test(raw.replace(PROTECTED_TOKEN_RE, ''));
+    };
 
     const cleanupTargets: Array<{ table: string; columns: string[] }> = [
       { table: 'universities', columns: ['name', 'full_name', 'heading', 'short_description', 'agriculture_content'] },
@@ -3160,7 +3551,7 @@ async function main() {
           if (val === null || val === undefined) continue;
 
           if (typeof val === 'string') {
-            if (BRAND_DETECT_RE.test(val)) {
+            if (hasResidualBrand(val)) {
               const cleaned = rebrandText(val);
               if (cleaned !== val) {
                 updates[col] = cleaned;
@@ -3169,7 +3560,7 @@ async function main() {
             }
           } else if (typeof val === 'object') {
             const serialized = JSON.stringify(val);
-            if (BRAND_DETECT_RE.test(serialized)) {
+            if (hasResidualBrand(serialized)) {
               const cleanedObj = rebrandDeep(val);
               const cleanedStr = JSON.stringify(cleanedObj);
               if (cleanedStr !== serialized) {
@@ -3218,7 +3609,7 @@ async function main() {
       'courses',
       'streams',
     ];
-    console.log('\n=== Final MySQL `agrico` Row Counts ===');
+    console.log(`\n=== Final MySQL \`${dbName}\` Row Counts ===`);
     for (const tbl of reportTables) {
       const [cols] = await dbConn.query<any[]>(`SHOW COLUMNS FROM \`${tbl}\``);
       const hasPublished = cols.some((c) => c.Field === 'published_at');
@@ -3229,19 +3620,31 @@ async function main() {
       console.log(`  ${tbl.padEnd(22)} total=${counts.total}  published=${counts.published}`);
     }
 
-    // Residual brand verification check
-    const [residualHtml] = await dbConn.query<any[]>(
-      "SELECT COUNT(*) AS cnt FROM components_common_html_sections WHERE code LIKE '%agrico.in%' OR code LIKE '%Agrico%' OR code LIKE '%RS Education%' OR code LIKE '%CollegeVidya%'"
+    // Residual brand verification check (word-boundary aware so pgpagricollege.ac.in
+    // and RS Educational and Charitable Trust are not false-flagged)
+    const [htmlRows] = await dbConn.query<any[]>(
+      'SELECT code FROM components_common_html_sections WHERE code IS NOT NULL'
     );
-    const [residualSeo] = await dbConn.query<any[]>(
-      "SELECT COUNT(*) AS cnt FROM components_shared_seos WHERE meta_title LIKE '%Agrico%' OR meta_description LIKE '%Agrico%' OR canonical_url LIKE '%agrico.in%'"
+    const residualHtmlCount = htmlRows.filter((r) => {
+      const text = typeof r.code === 'string' ? r.code : JSON.stringify(r.code);
+      return hasResidualBrand(text);
+    }).length;
+
+    const [seoRows] = await dbConn.query<any[]>(
+      'SELECT meta_title, meta_description, canonical_url FROM components_shared_seos'
     );
+    const residualSeoCount = seoRows.filter((r) =>
+      [r.meta_title, r.meta_description, r.canonical_url].some(
+        (v) => typeof v === 'string' && hasResidualBrand(v)
+      )
+    ).length;
+
     const [preservedImg] = await dbConn.query<any[]>(
       "SELECT COUNT(*) AS cnt FROM files WHERE url LIKE '/images/%' OR url LIKE '/uploads/%'"
     );
     console.log('\n=== Verification Checks ===');
-    console.log('  Residual brand HTML sections:', residualHtml[0].cnt);
-    console.log('  Residual brand SEO rows:     ', residualSeo[0].cnt);
+    console.log('  Residual brand HTML sections:', residualHtmlCount);
+    console.log('  Residual brand SEO rows:     ', residualSeoCount);
     console.log('  Intact media files:          ', preservedImg[0].cnt);
 
     console.log('\n=== Agrishodh Full CMS Seeder Completed Successfully ===');

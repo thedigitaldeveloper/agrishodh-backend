@@ -40,6 +40,7 @@ async function resolveSlugs(
   const found = await strapi.documents(uid).findMany({
     filters: { slug: { $in: slugs } } as never,
     fields: ['slug'],
+    status: 'published',
     limit: max,
   });
   return found.map((entry) => entry.documentId);
@@ -83,10 +84,10 @@ export default factories.createCoreController(
       const data: Record<string, unknown> = {
         full_name: text(input.full_name, 120),
         phone: text(input.phone, 20),
-        city: text(input.city, 80),
-        state: text(input.state, 80),
+        city: input.city === null ? null : text(input.city, 80),
+        state: input.state === null ? null : text(input.state, 80),
         education_level: level && EDUCATION_LEVELS.includes(level) ? level : undefined,
-        target_year: boundedInt(input.target_year, 2020, 2100),
+        target_year: input.target_year === null ? null : boundedInt(input.target_year, 2020, 2100),
         // The owner is always the caller. Taking it from the body would let one
         // user overwrite another's profile.
         user: user.id,
@@ -134,7 +135,9 @@ export default factories.createCoreController(
         { auth: ctx.state.auth }
       );
 
-      return { data: sanitized };
+      return {
+        data: { ...(sanitized as Record<string, unknown>), has_phone: Boolean(saved?.phone) },
+      };
     },
 
     // The generated collection routes would expose every student's record, so

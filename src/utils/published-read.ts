@@ -1,9 +1,9 @@
 import type { Core } from '@strapi/strapi';
 
-/** Public REST reads must not turn editorial drafts into anonymous content. */
+/** Public and authenticated-user REST reads must not turn editorial drafts into readable content. */
 export const anonymousPublished: Core.MiddlewareHandler = async (ctx, next) => {
-  const credentials = (ctx.state.auth as { credentials?: unknown } | undefined)?.credentials;
-  if (!ctx.state.user && !credentials) {
+  const strategy = (ctx.state.auth as { strategy?: { name?: string } } | undefined)?.strategy?.name;
+  if (strategy !== 'api-token') {
     ctx.query = { ...ctx.query, status: 'published' };
   }
   await next();

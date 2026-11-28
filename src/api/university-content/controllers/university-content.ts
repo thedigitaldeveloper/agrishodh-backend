@@ -42,6 +42,7 @@ export default factories.createCoreController(
           fields: ['slug', 'secondary_slug', 'updatedAt'],
           filters: { [owner]: { slug: { $notNull: true } } } as never,
           populate: { [owner]: { fields: ['slug'] } } as never,
+          status: 'published',
           sort: 'updatedAt:desc',
           // Well above any realistic section count, but bounded so this cannot
           // become a way to dump the whole table in one request.

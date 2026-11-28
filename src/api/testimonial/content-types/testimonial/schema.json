@@ -41,7 +41,7 @@
     },
     "university": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "manyToOne",
       "target": "api::university.university"
     },
     "position": {

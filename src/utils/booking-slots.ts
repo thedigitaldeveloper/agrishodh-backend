@@ -65,6 +65,10 @@ export function fitsAvailability(
     return { ok: false, reason: 'This mentor has not published any availability yet.' };
   }
 
+  if (scheduledAt.getUTCSeconds() !== 0 || scheduledAt.getUTCMilliseconds() !== 0) {
+    return { ok: false, reason: 'Session times must start on an exact minute.' };
+  }
+
   const { day, minutes } = toBusinessLocal(scheduledAt);
   const end = minutes + durationMinutes;
 
@@ -78,7 +82,7 @@ export function fitsAvailability(
     const start = minutesOfDay(slot.start_time);
     const finish = minutesOfDay(slot.end_time);
     if (start === null || finish === null) return false;
-    return minutes >= start && end <= finish;
+    return minutes >= start && end <= finish && (minutes - start) % durationMinutes === 0;
   });
 
   return fits

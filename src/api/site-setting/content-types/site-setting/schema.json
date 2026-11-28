@@ -102,6 +102,31 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
+    },
+    "default_enquiry_program_label": {
+      "type": "string"
+    },
+    "header_sign_in_label": {
+      "type": "string"
+    },
+    "enquiry_modal_trust_badges": {
+      "type": "json"
+    },
+    "social_share_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "default_programme_hero_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

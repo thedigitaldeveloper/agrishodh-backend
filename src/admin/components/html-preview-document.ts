@@ -42,7 +42,7 @@ export function previewDocument(html: string, css: string) {
       const replacement = document.createElement('div');
       Array.from(element.attributes).forEach((attribute) => replacement.setAttribute(attribute.name, attribute.value));
       replacement.setAttribute('role', 'group');
-      replacement.setAttribute('data-rs-static-form', 'true');
+      replacement.setAttribute('data-agrishodh-static-form', 'true');
       replacement.append(...Array.from(element.childNodes));
       element.replaceWith(replacement);
     }

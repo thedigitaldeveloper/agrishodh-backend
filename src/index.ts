@@ -10,6 +10,16 @@ export default {
       type: 'json',
       inputSize: { default: 12, isResizable: false },
     });
+
+    strapi.server.use(async (ctx, next) => {
+      if (ctx.path.toLowerCase().replace(/\/+$/, '') === '/api/fuzzy-search/search') {
+        if (ctx.query && typeof ctx.query === 'object') {
+          delete (ctx.query as Record<string, unknown>).status;
+          delete (ctx.query as Record<string, unknown>).populate;
+        }
+      }
+      await next();
+    });
   },
 
   /**

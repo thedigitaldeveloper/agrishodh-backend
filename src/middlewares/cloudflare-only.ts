@@ -12,11 +12,19 @@ import { isAllowedOrigin } from '../utils/cloudflare';
  * Enforced only with CLOUDFLARE_ONLY=true: unset it before switching
  * Cloudflare's proxy off, or the CMS answers 403 to everyone.
  */
+const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+
 const cloudflareOnly: Core.MiddlewareFactory = () => {
   const enforced = process.env.CLOUDFLARE_ONLY === 'true';
 
   return async (ctx: Koa.Context, next: Koa.Next) => {
     if (enforced) {
+      const remoteAddress = ctx.socket?.remoteAddress?.trim() ?? '';
+      if (!LOOPBACK.has(remoteAddress)) {
+        ctx.status = 403;
+        ctx.body = 'Forbidden';
+        return;
+      }
       const realIp = ctx.request.headers['x-real-ip'];
       if (!isAllowedOrigin(Array.isArray(realIp) ? realIp[0] : realIp)) {
         ctx.status = 403;

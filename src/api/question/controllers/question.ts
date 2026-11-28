@@ -1,4 +1,5 @@
 import { factories } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
 import type Koa from 'koa';
 
 import { findBySlugAction } from '../../../utils/find-by-slug';
@@ -19,6 +20,23 @@ function text(value: unknown, max: number): string | undefined {
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();
   return trimmed ? trimmed.slice(0, max) : undefined;
+}
+
+async function resolveStreamIds(strapi: Core.Strapi, value: unknown): Promise<string[]> {
+  if (!Array.isArray(value)) return [];
+  const slugs = value
+    .filter((slug): slug is string => typeof slug === 'string' && Boolean(slug.trim()))
+    .map((slug) => slug.trim())
+    .slice(0, 10);
+  if (slugs.length === 0) return [];
+
+  const found = await strapi.documents('api::stream.stream').findMany({
+    filters: { slug: { $in: slugs } } as never,
+    fields: ['slug'],
+    status: 'published',
+    limit: 10,
+  });
+  return found.map((entry) => entry.documentId);
 }
 
 const slugify = (value: string) =>
@@ -49,6 +67,8 @@ export default factories.createCoreController('api::question.question', ({ strap
       return ctx.badRequest('That email address is not valid');
     }
 
+    const streams = await resolveStreamIds(strapi, input.streams);
+
     // Slugs must stay unique, and a timestamp suffix is cheaper than a round
     // trip to check for collisions.
     const slug = slugify(title) + '-' + Date.now().toString(36);
@@ -61,6 +81,7 @@ export default factories.createCoreController('api::question.question', ({ strap
         author_name: text(input.author_name, MAX.author) ?? 'Anonymous',
         author_email: email,
         views: 0,
+        ...(streams.length > 0 ? { streams } : {}),
       } as never,
       // Omitting status leaves the entry a draft — pending moderation.
     });

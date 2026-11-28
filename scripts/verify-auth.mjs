@@ -6,21 +6,21 @@
  * theirs to make, or promote themselves to mentor. Strapi's role permissions
  * cannot express any of that; it lives in the controllers, so it needs a test.
  *
- * Requires a running local RS CMS with the dedicated test accounts.
+ * Requires a running local Agrishodh CMS with the dedicated test accounts.
  * This suite creates bookings and must never target the original client's CMS.
  *
  *   npm run verify:auth
  */
-const target = new URL(process.env.RS_AUTH_TEST_API || 'http://127.0.0.1:1340/api');
+const target = new URL(process.env.AGRISHODH_AUTH_TEST_API || 'http://127.0.0.1:1340/api');
 if (process.env.NODE_ENV === 'production' ||
     !['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname) ||
     !['http:', 'https:'].includes(target.protocol) || target.port === '1337' ||
     target.username || target.password || target.search || target.hash ||
     target.pathname.replace(/\/$/, '') !== '/api') {
-  throw new Error('Auth checks require a local Agrico /api URL; production and source CMS port 1337 are refused.');
+  throw new Error('Auth checks require a local Agrishodh /api URL; production and source CMS port 1337 are refused.');
 }
 const API = target.href.replace(/\/$/, '');
-const PASSWORD = process.env.RS_AUTH_TEST_PASSWORD || 'DevPassword123!';
+const PASSWORD = process.env.AGRISHODH_AUTH_TEST_PASSWORD || 'DevPassword123!';
 
 let pass = 0;
 let fail = 0;

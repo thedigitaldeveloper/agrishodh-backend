@@ -15,7 +15,7 @@ SMTP_REQUIRE_TLS=true
 SMTP_USERNAME=your-smtp-user
 SMTP_PASSWORD=your-smtp-password
 EMAIL_FROM=your-verified-sender@example.com
-EMAIL_FROM_NAME=RS Education
+EMAIL_FROM_NAME=Agrishodh
 EMAIL_REPLY_TO=your-support-address@example.com
 ```
 
@@ -23,6 +23,6 @@ These are examples to replace, not configured client values. Port 465 normally u
 
 `PASSWORD_RESET_URL` updates only the Users & Permissions **Reset password page** setting on startup. `EMAIL_FROM` updates only the reset-password email's sender and reply address, preserving its authored body and subject. Unset variables leave CMS settings unchanged. The URL must use HTTPS outside localhost and cannot contain a query, fragment or credentials. Keep the default email template's `?code=<%= TOKEN %>` link when editing its message.
 
-Before launch, verify **Users & Permissions → Email templates → Reset password** has the intended RS Education wording and that the provider permits the configured sender. Test delivery with a controlled test account, then confirm the emailed link changes that account's password and the link cannot be reused. No real student email was sent during implementation. Email requests intentionally show the same acknowledgement for known and unknown addresses; delivery failures belong in the CMS logs.
+Before launch, verify **Users & Permissions → Email templates → Reset password** has the intended Agrishodh wording and that the provider permits the configured sender. Test delivery with a controlled test account, then confirm the emailed link changes that account's password and the link cannot be reused. No real student email was sent during implementation. Email requests intentionally show the same acknowledgement for known and unknown addresses; delivery failures belong in the CMS logs.
 
 Real SMTP credentials, the final public site URL and delivery verification are still required. Code installation alone does not establish email deliverability.

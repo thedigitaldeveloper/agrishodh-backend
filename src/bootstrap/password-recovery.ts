@@ -23,19 +23,64 @@ export async function configurePasswordRecovery(strapi: Core.Strapi) {
     }
   }
 
-  if (from) {
-    type EmailTemplate = { options?: Record<string, unknown> & { from?: { email?: string; name?: string } } };
-    const settings = await store.get({ key: 'email' }) as Record<string, EmailTemplate> | null;
-    const reset = settings?.reset_password;
-    if (reset?.options) {
-      const options = {
-        ...reset.options,
-        from: { email: from, name: process.env.EMAIL_FROM_NAME?.trim() || 'Agrishodh' },
-        response_email: replyTo || from,
-      };
-      if (JSON.stringify(reset.options) !== JSON.stringify(options)) {
-        await store.set({ key: 'email', value: { ...settings, reset_password: { ...reset, options } } });
-      }
+  type EmailTemplate = {
+    options?: Record<string, unknown> & {
+      from?: { email?: string; name?: string };
+      response_email?: string;
+      object?: string;
+      message?: string;
+    };
+  };
+  const settings = (await store.get({ key: 'email' })) as Record<string, EmailTemplate> | null;
+  if (!settings) return;
+
+  const nextSettings: Record<string, EmailTemplate> = { ...settings };
+  let changed = false;
+
+  const rawFromName = process.env.EMAIL_FROM_NAME?.replace(/[\r\n<>]/g, '').trim();
+  const fromName = rawFromName || 'Agrishodh';
+
+  const applySender = (template?: EmailTemplate): EmailTemplate | undefined => {
+    if (!template?.options || !from) return template;
+    const options = {
+      ...template.options,
+      from: { email: from, name: fromName },
+      response_email: replyTo || from,
+    };
+    if (JSON.stringify(template.options) !== JSON.stringify(options)) {
+      changed = true;
+      return { ...template, options };
     }
+    return template;
+  };
+
+  let reset = nextSettings.reset_password;
+  if (reset?.options) {
+    const isDefaultObject = reset.options.object === 'Reset password';
+    const isDefaultMessage =
+      typeof reset.options.message === 'string' &&
+      reset.options.message.includes('We heard that you lost your password.');
+    if (isDefaultObject || isDefaultMessage) {
+      const brandedOptions = {
+        ...reset.options,
+        ...(isDefaultObject ? { object: 'Reset your Agrishodh password' } : {}),
+        ...(isDefaultMessage
+          ? {
+              message: `<p>We received a request to reset your Agrishodh account password.</p>\n\n<p>Use the link below to choose a new password:</p>\n<p><a href="<%= URL %>?code=<%= TOKEN %>"><%= URL %>?code=<%= TOKEN %></a></p>\n\n<p>If you did not request this, you can safely ignore this email.</p>`,
+            }
+          : {}),
+      };
+      reset = { ...reset, options: brandedOptions };
+      changed = true;
+    }
+    nextSettings.reset_password = applySender(reset)!;
+  }
+
+  if (nextSettings.email_confirmation?.options && from) {
+    nextSettings.email_confirmation = applySender(nextSettings.email_confirmation)!;
+  }
+
+  if (changed) {
+    await store.set({ key: 'email', value: nextSettings });
   }
 }

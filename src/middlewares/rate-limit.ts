@@ -22,14 +22,19 @@ interface RateLimitConfig {
   windowMs?: number;
 }
 
+const MAX_BUCKETS = 20_000;
+const SWEEP_INTERVAL_MS = 10_000;
 const buckets = new Map<string, Window>();
+let lastSweepAt = 0;
 
 /**
  * Drops expired entries so the map cannot grow without bound under a spray of
- * one-off addresses. Cheap because it only runs when the map gets large.
+ * one-off addresses. Throttled to at most once every 10s unless at the cap.
  */
-function evictExpired(now: number) {
-  if (buckets.size < 5_000) return;
+function evictExpired(now: number, force = false) {
+  if (!force && buckets.size < 5_000) return;
+  if (!force && now - lastSweepAt < SWEEP_INTERVAL_MS) return;
+  lastSweepAt = now;
   for (const [key, window] of buckets) {
     if (window.resetAt <= now) buckets.delete(key);
   }
@@ -45,10 +50,19 @@ const rateLimit: Core.MiddlewareFactory<RateLimitConfig> = (config) => {
 
     // ctx.ip honours the proxy config in config/server.ts, so this is the real
     // client address behind a reverse proxy rather than the proxy's own.
-    const key = `${ctx.ip}:${ctx.path}`;
+    const matchedRoute = (ctx as Koa.Context & { _matchedRoute?: string })._matchedRoute;
+    const key = `${ctx.ip}:${(matchedRoute ?? ctx.path).toLowerCase().replace(/\/+$/, '')}`;
     const existing = buckets.get(key);
 
     if (!existing || existing.resetAt <= now) {
+      if (!existing && buckets.size >= MAX_BUCKETS) {
+        evictExpired(now, true);
+        while (buckets.size >= MAX_BUCKETS) {
+          const oldestKey = buckets.keys().next().value;
+          if (oldestKey === undefined) break;
+          buckets.delete(oldestKey);
+        }
+      }
       buckets.set(key, { count: 1, resetAt: now + windowMs });
       return next();
     }

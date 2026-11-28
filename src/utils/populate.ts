@@ -86,6 +86,11 @@ const UNIVERSITY_CARD = {
   tag: TAXONOMY,
 } satisfies Populate;
 
+const SECTION_REFS = {
+  fields: ['name', 'slug', 'secondary_slug', 'display_name', 'heading', 'position', 'section_key'],
+  sort: ['position:asc', 'id:asc'],
+} as const;
+
 const UNIVERSITY_DETAIL = {
   ...UNIVERSITY_CARD,
   approvals: { fields: ['name', 'slug'], populate: { logo: IMAGE } },
@@ -109,10 +114,7 @@ const UNIVERSITY_DETAIL = {
     fields: ['name', 'slug', 'description', 'type', 'publishedAt'],
     sort: ['publishedAt:desc'],
   },
-  university_contents: {
-    fields: ['name', 'slug', 'secondary_slug', 'display_name', 'heading', 'position'],
-    sort: ['position:asc', 'id:asc'],
-  },
+  university_contents: SECTION_REFS,
 } satisfies Populate;
 
 /** A bounded catalogue projection for the curated homepage; no detail bodies. */
@@ -130,12 +132,17 @@ const UNIVERSITY_HOMEPAGE = {
 
 // --- program ---------------------------------------------------------------
 
-const COURSE = { fields: ['name', 'slug'], populate: { level: TAXONOMY } } as const;
+const COURSE = { fields: ['name', 'slug'], populate: { level: TAXONOMY, icon: IMAGE } } as const;
 
 const PROGRAM_CARD = {
-  universities: { fields: ['name', 'slug', 'short_mark'] },
+  universities: {
+    fields: ['name', 'slug', 'short_mark'],
+    populate: { logo: IMAGE, card_logo: IMAGE },
+  },
   program_icon: IMAGE,
   thumbnail: IMAGE,
+  hero_image: IMAGE,
+  syllabus: FILE,
   course: COURSE,
   stream: TAXONOMY,
   course_mode: TAXONOMY,
@@ -150,7 +157,6 @@ const PROGRAM_CARD = {
 const PROGRAM_DETAIL = {
   ...PROGRAM_CARD,
   brochure: FILE,
-  syllabus: FILE,
   seo: SEO,
   universities: {
     populate: {
@@ -158,10 +164,7 @@ const PROGRAM_DETAIL = {
       program_fees: { populate: { program: { fields: ['name', 'slug'] } } },
     },
   },
-  university_contents: {
-    fields: ['name', 'slug', 'secondary_slug', 'display_name', 'heading', 'position'],
-    sort: ['position:asc', 'id:asc'],
-  },
+  university_contents: SECTION_REFS,
 } satisfies Populate;
 
 const PROGRAM_HOMEPAGE = {
@@ -199,10 +202,7 @@ const EXAMINATION_DETAIL = {
   notification: { populate: '*' },
   important_links: { populate: '*' },
   universities: { populate: UNIVERSITY_CARD },
-  university_contents: {
-    fields: ['name', 'slug', 'secondary_slug', 'display_name', 'heading', 'position'],
-    sort: ['position:asc', 'id:asc'],
-  },
+  university_contents: SECTION_REFS,
 } satisfies Populate;
 
 const SCHEME_CARD = { image: IMAGE, logo: IMAGE } satisfies Populate;
@@ -210,10 +210,7 @@ const SCHEME_CARD = { image: IMAGE, logo: IMAGE } satisfies Populate;
 const SCHEME_DETAIL = {
   ...SCHEME_CARD,
   seo: SEO,
-  university_contents: {
-    fields: ['name', 'slug', 'secondary_slug', 'display_name', 'heading', 'position'],
-    sort: ['position:asc', 'id:asc'],
-  },
+  university_contents: SECTION_REFS,
 } satisfies Populate;
 
 const BLOG_CARD = {
@@ -243,6 +240,7 @@ const QUESTION_CARD = {
 
 const QUESTION_DETAIL = {
   ...QUESTION_CARD,
+  seo: SEO,
   universities: { fields: ['name', 'slug'] },
   answers: {
     fields: ['body', 'author_name', 'is_expert', 'is_accepted', 'createdAt'],
@@ -287,6 +285,8 @@ const SITE_SETTING = {
   logo: IMAGE,
   logo_inverse: IMAGE,
   brand_mark: IMAGE,
+  social_share_image: IMAGE,
+  default_programme_hero_image: IMAGE,
   default_seo: SEO,
 } satisfies Populate;
 
@@ -338,7 +338,120 @@ const CONTACT_PAGE = {
   },
 } satisfies Populate;
 
+const MASTER = {
+  image: IMAGE,
+  thumbnail: IMAGE,
+  download: FILE,
+  seo: SEO,
+  tags: TAXONOMY,
+  courses: TAXONOMY,
+  exams: TAXONOMY,
+  streams: TAXONOMY,
+} satisfies Populate;
+
+const HOME = {
+  seo: SEO,
+  content: {
+    on: {
+      'home.banner': {
+        populate: {
+          image: IMAGE,
+          cards: { populate: { image: IMAGE, mob_image: IMAGE } },
+        },
+      },
+      'common.title-description': { populate: '*' },
+      'common.citywise': { populate: { cities: { populate: { image: IMAGE } } } },
+      'home.testimonial-section': { populate: { testimonials: { populate: { image: IMAGE } } } },
+      'home.whychooseus': {
+        populate: {
+          desktop_image: IMAGE,
+          mobile_image: IMAGE,
+          cards: { populate: { image: IMAGE, mob_image: IMAGE } },
+        },
+      },
+      'home.key-stats-section': {
+        populate: {
+          card: { populate: { image: IMAGE, mob_image: IMAGE } },
+          stats: { populate: '*' },
+        },
+      },
+      'common.rich-text': { populate: '*' },
+      'common.custom-section': { populate: { image: IMAGE } },
+      'common.html-section': { populate: '*' },
+    },
+  },
+  hero_slides: {
+    populate: {
+      desktop_image: IMAGE,
+      mobile_image: IMAGE,
+      video_file: FILE,
+      mobile_video_file: FILE,
+      offering_program: { fields: ['slug'] },
+      offering_university: { fields: ['slug'] },
+    },
+  },
+  featured_programs: { populate: PROGRAM_HOMEPAGE },
+  featured_offerings: {
+    populate: { program: { fields: ['slug'] }, university: { fields: ['slug'] } },
+  },
+  featured_universities: {
+    populate: { university: { populate: UNIVERSITY_HOMEPAGE } },
+  },
+  comparison_offerings: {
+    populate: { program: { fields: ['slug'] }, university: { fields: ['slug'] } },
+  },
+  comparison_universities: {
+    populate: { university: { fields: ['name', 'slug'] } },
+  },
+  spotlight_offering: {
+    populate: { program: { fields: ['slug'] }, university: { fields: ['slug'] }, image: IMAGE },
+  },
+  featured_news: {
+    populate: { post: { fields: ['slug'], populate: { image: IMAGE, thumbnail: IMAGE } } },
+  },
+  featured_blogs: {
+    populate: { post: { fields: ['slug'], populate: { image: IMAGE, thumbnail: IMAGE } } },
+  },
+  featured_mentors: {
+    populate: { mentor: { fields: ['slug'] } },
+  },
+  featured_testimonials: {
+    populate: { testimonial: { fields: ['slug'] } },
+  },
+  service_links: { populate: '*' },
+  programs_header: { populate: '*' },
+  news_header: { populate: '*' },
+  universities_header: { populate: '*' },
+  compare_header: { populate: '*' },
+  testimonials_header: { populate: '*' },
+  mentors_header: { populate: '*' },
+  scholarships_header: { populate: '*' },
+  exams_header: { populate: '*' },
+  qna_header: { populate: '*' },
+  faqs_header: { populate: '*' },
+  articles_header: { populate: '*' },
+  trending_programs: { populate: '*' },
+  stats_strip: { populate: '*' },
+  course_finder: { populate: { tabs: { populate: '*' } } },
+  why_gedu: {
+    populate: {
+      cards: { populate: '*' },
+      comparison_matrix: { populate: '*' },
+    },
+  },
+  why_gedu_cards: { populate: '*' },
+  comparison_matrix: { populate: '*' },
+  how_it_works: { populate: { steps: { populate: '*' } } },
+  how_it_works_steps: { populate: '*' },
+  faqs: { populate: '*' },
+  bottom_banner: { populate: '*' },
+  learning_photo: IMAGE,
+  guidance_illustration: IMAGE,
+} satisfies Populate;
+
 export const PRESETS = {
+  home: { card: HOME, detail: HOME },
+  master: { card: MASTER, detail: MASTER },
   'site-setting': { card: SITE_SETTING, detail: SITE_SETTING },
   legal: { card: LEGAL, detail: LEGAL },
   university: { card: UNIVERSITY_CARD, detail: UNIVERSITY_DETAIL, homepage: UNIVERSITY_HOMEPAGE },

@@ -22,35 +22,52 @@ const OWN_POPULATE = {
 
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
-/** "HH:mm" or "HH:mm:ss" only; anything else is dropped. */
+/** "HH:mm", "HH:mm:ss" or "HH:mm:ss.SSS" only; anything else is invalid. */
 function timeOfDay(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
-  const match = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(value.trim());
+  const match = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?$/.exec(value.trim());
   if (!match) return undefined;
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
-  if (hours > 23 || minutes > 59) return undefined;
-  return `${String(hours).padStart(2, '0')}:${match[2]}:00.000`;
+  const seconds = match[3] ? Number(match[3]) : 0;
+  if (hours > 23 || minutes > 59 || seconds > 59) return undefined;
+  return `${String(hours).padStart(2, '0')}:${match[2]}:${String(seconds).padStart(2, '0')}.000`;
 }
 
-/** Validates submitted availability, discarding malformed or inverted windows. */
-function cleanAvailability(value: unknown) {
-  if (!Array.isArray(value)) return undefined;
+type AvailabilityResult =
+  | { ok: true; slots: Array<{ day_of_week: string; start_time: string; end_time: string }> }
+  | { ok: false; reason: string };
 
-  return value
-    .slice(0, 40)
-    .map((slot) => {
-      if (!slot || typeof slot !== 'object') return null;
-      const raw = slot as Record<string, unknown>;
-      const day = text(raw.day_of_week, 12)?.toLowerCase();
-      const start = timeOfDay(raw.start_time);
-      const end = timeOfDay(raw.end_time);
-      if (!day || !DAYS.includes(day) || !start || !end) return null;
-      // An end at or before the start would make a window nothing can fit in.
-      if (end <= start) return null;
-      return { day_of_week: day, start_time: start, end_time: end };
-    })
-    .filter((slot): slot is NonNullable<typeof slot> => slot !== null);
+/** Validates submitted availability, rejecting malformed or inverted windows instead of dropping them. */
+function cleanAvailability(value: unknown): AvailabilityResult | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) {
+    return { ok: false, reason: 'Availability must be an array of time windows.' };
+  }
+  if (value.length === 0) return { ok: true, slots: [] };
+  if (value.length > 40) {
+    return { ok: false, reason: 'Availability may contain at most 40 time windows.' };
+  }
+
+  const slots: Array<{ day_of_week: string; start_time: string; end_time: string }> = [];
+  for (const slot of value) {
+    if (!slot || typeof slot !== 'object') {
+      return { ok: false, reason: 'Each availability entry must be a valid time window.' };
+    }
+    const raw = slot as Record<string, unknown>;
+    const day = text(raw.day_of_week, 12)?.toLowerCase();
+    const start = timeOfDay(raw.start_time);
+    const end = timeOfDay(raw.end_time);
+    if (!day || !DAYS.includes(day) || !start || !end) {
+      return { ok: false, reason: 'Availability contains an invalid day or time.' };
+    }
+    // An end at or before the start would make a window nothing can fit in.
+    if (end <= start) {
+      return { ok: false, reason: 'Availability end time must be after start time.' };
+    }
+    slots.push({ day_of_week: day, start_time: start, end_time: end });
+  }
+  return { ok: true, slots };
 }
 
 export default factories.createCoreController(
@@ -75,7 +92,7 @@ export default factories.createCoreController(
       if (!slug) return ctx.badRequest('A mentor slug is required');
 
       const [mentor] = await strapi.documents('api::mentor-profile.mentor-profile').findMany({
-        filters: { slug: { $eq: slug } } as never,
+        filters: { slug: { $eqi: slug } } as never,
         fields: ['slug'],
         status: 'published',
         limit: 1,
@@ -86,6 +103,7 @@ export default factories.createCoreController(
         filters: {
           mentor: { documentId: mentor.documentId },
           status: { $in: ['requested', 'confirmed'] },
+          scheduled_at: { $gte: new Date(Date.now() - 120 * 60_000).toISOString() },
         } as never,
         fields: ['scheduled_at', 'duration_minutes'],
         limit: 500,
@@ -152,13 +170,22 @@ export default factories.createCoreController(
       }
 
       const availability = cleanAvailability(input.availability);
-      if (availability) data.availability = availability;
+      if (availability) {
+        if (!availability.ok) return ctx.badRequest(availability.reason);
+        data.availability = availability.slots;
+      }
+
+      const published = await strapi.documents('api::mentor-profile.mentor-profile').findOne({
+        documentId: owned.documentId,
+        fields: ['documentId'],
+        status: 'published',
+      });
 
       const saved = await strapi.documents('api::mentor-profile.mentor-profile').update({
         documentId: owned.documentId,
         data: data as never,
         populate: OWN_POPULATE as never,
-        status: 'published',
+        status: published ? 'published' : 'draft',
       });
 
       const sanitized = await strapi.contentAPI.sanitize.output(

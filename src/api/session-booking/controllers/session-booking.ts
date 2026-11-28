@@ -22,7 +22,7 @@ const BOOKING_POPULATE = {
     fields: ['display_name', 'slug', 'session_minutes'],
     populate: { photo: { fields: ['url', 'alternativeText'] } },
   },
-  student: { fields: ['username'] },
+  student: { fields: ['id'] },
 } as const;
 
 /**
@@ -31,21 +31,53 @@ const BOOKING_POPULATE = {
  * permission on other users, and granting one would expose the whole user
  * table.
  *
- * So the student is re-attached deliberately, as a name and nothing else. No
- * email, no id: a mentor needs to recognise the person in the session, not to
- * be able to contact them outside the platform.
+ * So the student is re-attached deliberately, as their student-profile
+ * full_name (falling back to 'Student') and nothing else. Never expose the
+ * users-permissions username, which is often an email address.
  */
-function attachStudent(
+async function attachStudent(
   sanitized: unknown,
-  sources: { documentId: string; student?: { username?: string } | null }[]
-): unknown {
+  sources: { documentId: string; student?: { id?: number } | null }[]
+): Promise<unknown> {
+  const studentIds = [
+    ...new Set(
+      sources
+        .map((booking) => booking.student?.id)
+        .filter((id): id is number => typeof id === 'number')
+    ),
+  ];
+
+  const profileNames = new Map<number, string>();
+  if (studentIds.length > 0) {
+    const profiles = await strapi
+      .documents('api::student-profile.student-profile')
+      .findMany({
+        filters: { user: { id: { $in: studentIds } } } as never,
+        fields: ['full_name'],
+        populate: { user: { fields: ['id'] } } as never,
+        limit: studentIds.length,
+      });
+
+    for (const profile of profiles) {
+      const userId = (profile as { user?: { id?: number } | null }).user?.id;
+      const fullName = typeof profile.full_name === 'string' ? profile.full_name.trim() : '';
+      if (typeof userId === 'number' && fullName) {
+        profileNames.set(userId, fullName);
+      }
+    }
+  }
+
   const names = new Map(
-    sources.map((booking) => [booking.documentId, booking.student?.username ?? null])
+    sources.map((booking) => {
+      const studentId = booking.student?.id;
+      const name = typeof studentId === 'number' ? profileNames.get(studentId) : undefined;
+      return [booking.documentId, name || 'Student'];
+    })
   );
 
   const withName = (entry: Record<string, unknown>) => ({
     ...entry,
-    student: { name: names.get(entry.documentId as string) ?? 'A student' },
+    student: { name: names.get(entry.documentId as string) ?? 'Student' },
   });
 
   return Array.isArray(sanitized)
@@ -83,7 +115,7 @@ export default factories.createCoreController(
           ],
         } as never,
         populate: BOOKING_POPULATE as never,
-        sort: 'scheduled_at:asc',
+        sort: 'scheduled_at:desc',
         limit: 200,
       });
 
@@ -93,7 +125,7 @@ export default factories.createCoreController(
         { auth: ctx.state.auth }
       );
 
-      return { data: attachStudent(sanitized, bookings as never) };
+      return { data: await attachStudent(sanitized, bookings as never) };
     },
 
     async findOne(context) {
@@ -123,7 +155,7 @@ export default factories.createCoreController(
         { auth: ctx.state.auth }
       );
 
-      return { data: attachStudent(sanitized, [booking] as never) };
+      return { data: await attachStudent(sanitized, [booking] as never) };
     },
 
     async create(context) {
@@ -148,6 +180,11 @@ export default factories.createCoreController(
         return ctx.badRequest('This mentor is not accepting bookings right now.');
       }
 
+      const ownMentor = await mentorProfileFor(user.id);
+      if (ownMentor?.documentId === mentor.documentId) {
+        return ctx.badRequest('You cannot book a session with yourself.');
+      }
+
       const scheduledAt = new Date(String(input.scheduled_at ?? ''));
       if (Number.isNaN(scheduledAt.getTime())) {
         return ctx.badRequest('A valid session time is required');
@@ -168,11 +205,17 @@ export default factories.createCoreController(
       const availability = fitsAvailability(scheduledAt, duration, slots as never);
       if (!availability.ok) return ctx.badRequest(availability.reason);
 
-      // Double-booking check. Cancelled sessions free their slot again.
+      // Double-booking check bounded to the possible overlap window (max 120m prior).
+      const windowStart = new Date(scheduledAt.getTime() - 120 * 60_000).toISOString();
+      const windowEnd = new Date(scheduledAt.getTime() + duration * 60_000).toISOString();
       const existing = await strapi.documents('api::session-booking.session-booking').findMany({
         filters: {
           mentor: { documentId: mentor.documentId },
           status: { $in: ['requested', 'confirmed'] },
+          scheduled_at: {
+            $gte: windowStart,
+            $lt: windowEnd,
+          },
         } as never,
         fields: ['scheduled_at', 'duration_minutes'],
         limit: 500,

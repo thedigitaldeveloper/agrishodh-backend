@@ -13,11 +13,13 @@
   "pluginOptions": {},
   "attributes": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "slug": {
       "type": "uid",
-      "targetField": "name"
+      "targetField": "name",
+      "required": true
     },
     "description": {
       "type": "text"
@@ -56,7 +58,7 @@
     },
     "tags": {
       "type": "relation",
-      "relation": "oneToMany",
+      "relation": "manyToMany",
       "target": "api::tag.tag"
     },
     "seo": {
@@ -69,25 +71,30 @@
     },
     "courses": {
       "type": "relation",
-      "relation": "oneToMany",
+      "relation": "manyToMany",
       "target": "api::course.course"
     },
     "exams": {
       "type": "relation",
-      "relation": "oneToMany",
+      "relation": "manyToMany",
       "target": "api::exam.exam"
     },
     "streams": {
       "type": "relation",
-      "relation": "oneToMany",
+      "relation": "manyToMany",
       "target": "api::stream.stream"
     },
     "dateTime": {
       "type": "datetime",
-      "required": true
+      "required": false
     },
     "editorial_content": {
       "type": "json"
+    },
+    "body_html": {
+      "type": "component",
+      "repeatable": false,
+      "component": "common.html-section"
     }
   }
 }

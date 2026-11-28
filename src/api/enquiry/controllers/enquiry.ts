@@ -44,6 +44,7 @@ async function resolveRelation(
   if (typeof value !== 'string' || !value) return undefined;
   const entry = await strapi.documents(uid).findFirst({
     filters: { slug: { $eq: value } } as never,
+    status: 'published',
   });
   return entry?.documentId;
 }
@@ -74,8 +75,14 @@ export default factories.createCoreController('api::enquiry.enquiry', ({ strapi 
         (suppliedEmail && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)))) {
       return ctx.badRequest('A valid email is required');
     }
-    // Indian numbers, with or without country code, spaces or dashes.
-    if (!phone || !/^[+]?\d[\d\s-]{7,18}$/.test(phone)) {
+    // Indian numbers, with or without country code, spaces or dashes (10-15 digits).
+    const phoneDigits = phone ? phone.replace(/\D/g, '') : '';
+    if (
+      !phone ||
+      !/^[+]?\d[\d\s-]{7,18}$/.test(phone) ||
+      phoneDigits.length < 10 ||
+      phoneDigits.length > 15
+    ) {
       return ctx.badRequest('A valid phone number is required');
     }
     if (input.consent !== true) {

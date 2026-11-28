@@ -4,7 +4,7 @@
  * API still shows them. Uses document IDs and the Document Service to restore
  * the draft links, without publishing or discarding any university draft.
  *
- * Audit: node scripts/repair-university-draft-relations.mjs --slug amity-university-online
+ * Audit: node scripts/repair-university-draft-relations.mjs --slug punjab-agricultural-university
  * Apply: add --apply. Use --all instead of --slug for a catalogue-wide audit.
  */
 import assert from 'node:assert/strict';
