@@ -2689,6 +2689,14 @@ async function main() {
           Array.from(slideAssetByFileName.values())[0]
         : undefined;
 
+      const flagshipLogoAsset = !inPubRuntime
+        ? await uploadLocalAsset(
+            `images/institutions/${g.slug}/logo.png`,
+            `${g.name} — logo`,
+            `${g.name} official logo`
+          )
+        : null;
+
       const uniDocId = await upsertBySlug('api::university.university', g.slug, {
         name: g.name,
         full_name: `${g.name} (${g.mark})`,
@@ -2701,6 +2709,7 @@ async function main() {
         rating: 4.9,
         short_mark: g.mark,
         ...(flagshipBannerAsset ? { image: flagshipBannerAsset.id } : {}),
+        ...(flagshipLogoAsset ? { logo: flagshipLogoAsset.id, card_logo: flagshipLogoAsset.id } : {}),
         official_website: g.source,
         admissions_url: g.admissions,
         short_description: g.description,
